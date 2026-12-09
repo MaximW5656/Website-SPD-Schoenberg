@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPD Ortsverein Schönberg – Seit 1919 | Ostseebad &amp; Probstei</title>
+  <meta name="description" content="Offizielle Website des SPD Ortsvereins Schönberg (Holstein). Kommunalpolitik, Landtagswahl 2027, Termine, Fraktion, Vorstand und Bürgerdialog für Schönberg und die Probstei." />
+
+  <!-- Offizielle SPD Web-Schriftart: Fira Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Fira Sans', 'sans-serif'],
+              display: ['Fira Sans', 'sans-serif'],
+              mono: ['Fira Sans', 'sans-serif'],
+            },
+            colors: {
+              spd: {
+                red: '#E3000F',
+                hover: '#C2000D',
+                bright: '#E3000F',
+                dark: '#B8000C',
+                deep: '#450408',
+              }
+            }
+          }
+        }
+      };
+    }
+
+    // Frühzeitiger Fallback-Helfer für Porträtbilder
+    window.handleInkenPortraitFallback = function (img) {
+      try {
+        var parent = img && img.parentElement;
+        if (!parent) return;
+        img.remove();
+        var host = parent.querySelector('.inken-svg-host');
+        if (host) {
+          host.classList.remove('opacity-0');
+          return;
+        }
+        var fallback = document.createElement('div');
+        fallback.className = 'absolute inset-0 flex flex-col items-center justify-center pb-10 bg-gradient-to-br from-red-50 via-gray-50 to-white';
+        fallback.innerHTML = '<div class="relative z-10 w-16 h-16 rounded-lg bg-[#E3000F] shadow-md flex items-center justify-center"><span class="font-display font-black text-white text-lg tracking-tight">SPD</span></div>';
+        parent.insertBefore(fallback, parent.firstChild);
+      } catch (err) {}
+    };
+  </script>
+
+  <style>
+    :root {
+      --spd-red: #E3000F;
+      --spd-red-hover: #C2000D;
+      --btn-radius: 0.5rem;
+    }
+
+    html, body {
+      background-color: #FFFFFF;
+      color: #111827;
+      overflow-x: hidden;
+      font-family: 'Fira Sans', sans-serif;
+    }
+
+    h1, h2, h3, h4, button, input, select, textarea, .font-display, .font-mono {
+      font-family: 'Fira Sans', sans-serif;
+    }
+
+    h1, h2, h3, .font-display {
+      letter-spacing: -0.02em;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Einheitliche Rundung für alle Buttons & Button-Links */
+    button,
+    .spd-btn-uniform {
+      border-radius: var(--btn-radius) !important;
+    }
+
+    /* Offizielle SPD-Buttons (#E3000F, ohne Schimmereffekte) */
+    .spd-gradient-btn {
+      background-color: #E3000F;
+      border: 1px solid #E3000F;
+      color: #FFFFFF;
+      border-radius: var(--btn-radius);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .spd-gradient-btn:hover {
+      background-color: #C2000D;
+      border-color: #C2000D;
+      transform: translateY(-1px);
+    }
+
+    .spd-gradient-btn:active {
+      transform: translateY(0);
+    }
+
+    .spd-secondary-btn {
+      background-color: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      color: #111827;
+      border-radius: var(--btn-radius);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .spd-secondary-btn:hover {
+      background-color: #F9FAFB;
+      border-color: #E3000F;
+      color: #E3000F;
+    }
+
+    .countdown-digit-silver {
+      color: #111827;
+    }
+
+    .countdown-digit-red {
+      color: #E3000F;
+    }
+
+    /* Karten-Stile im White Mode */
+    .glass-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 12px 30px -14px rgba(17, 24, 39, 0.1);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(227, 0, 15, 0.45);
+      box-shadow: 0 18px 36px -14px rgba(227, 0, 15, 0.12), 0 8px 20px -10px rgba(17, 24, 39, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F4F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E3000F;
+    }
+
+    /* Endlos-Slider für Vorstand & Fraktion */
+    .spd-carousel-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .spd-carousel-viewport.is-grabbing {
+      cursor: grabbing;
+    }
+
+    .spd-carousel-track {
+      display: flex;
+      align-items: stretch;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .spd-carousel-set {
+      display: flex;
+      align-items: stretch;
+      gap: 1.5rem;
+      padding-right: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .spd-carousel-card {
+      background: #FFFFFF;
+      box-shadow: 0 10px 26px -12px rgba(17, 24, 39, 0.1);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spd-carousel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -12px rgba(227, 0, 15, 0.14), 0 10px 20px -10px rgba(17, 24, 39, 0.1);
+    }
+
+    .spd-carousel-edge-left {
+      background: linear-gradient(to right, #F9FAFB, transparent);
+    }
+    .spd-carousel-edge-right {
+      background: linear-gradient(to left, #F9FAFB, transparent);
+    }
+  
+    /* Tipp-Text im Hero */
+    .typewriter-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      margin-left: 3px;
+      vertical-align: -0.12em;
+      background: #E3000F;
+      animation: typewriterBlink 1s steps(1) infinite;
+    }
+    .typewriter-cursor.is-typing { animation: none; opacity: 1; }
+    @keyframes typewriterBlink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .typewriter-cursor { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#E3000F] selection:text-white relative min-h-screen bg-white text-gray-900">
+
+  <!-- SCROLL-FORTSCHRITTSBALKEN IN SPD-ROT (#E3000F) -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-gray-100 pointer-events-none">
+    <div id="scrollProgress" class="h-full w-0 bg-[#E3000F] transition-[width] duration-75"></div>
+  </div>
+
+  <!-- STICKY HEADER / NAVIGATION (Z-INDEX 50) -->
+  <header id="mainHeader" style="z-index: 50;" class="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-xl transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Markenlogo & Ortsverein Titel -->
+        <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+        <img src="logo.png" alt="Logo" class="h-11 w-11 object-contain" />
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-base sm:text-lg text-gray-900 leading-tight tracking-tight">
+            SPD Schönberg
+          </span>
+          <span class="text-[11px] text-gray-500 font-medium tracking-tight">
+            Seit 1919 · Ostseebad &amp; Probstei
+          </span>
+        </div>
+      </a>
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Hauptnavigation">
+          <a href="#team" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-[#E3000F] hover:bg-gray-100/80 transition-colors">Vorstand &amp; Fraktion</a>
+          <a href="#meldungen" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-[#E3000F] hover:bg-gray-100/80 transition-colors">Meldungen</a>
+          <a href="#termine" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-[#E3000F] hover:bg-gray-100/80 transition-colors">Termine</a>
+          <a href="#landtagswahl" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#E3000F] hover:bg-[#E3000F]/10 transition-colors inline-flex items-center gap-1.5">
+            <span>Landtagswahl 2027</span>
+          </a>
+          <a href="#dialog" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-[#E3000F] hover:bg-gray-100/80 transition-colors">Dialog</a>
+        </nav>
+
+        <!-- Actions: Mitglied werden & Mobile Menu Button -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <a href="https://mitgliedwerden.spd.de/" target="_blank" rel="noopener noreferrer" class="spd-gradient-btn spd-btn-uniform px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold text-white flex items-center gap-2">
+            <span>Mitglied werden</span>
+            <svg class="w-4 h-4 hidden sm:inline" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" type="button" aria-label="Menü öffnen" class="lg:hidden spd-secondary-btn spd-btn-uniform p-2.5 rounded-lg transition-colors cursor-pointer">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-200 bg-white px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
+      <a href="#team" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-100 hover:text-[#E3000F] transition-colors">Vorstand &amp; Fraktion</a>
+      <a href="#meldungen" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-100 hover:text-[#E3000F] transition-colors">Meldungen</a>
+      <a href="#termine" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-100 hover:text-[#E3000F] transition-colors">Termine</a>
+      <a href="#landtagswahl" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-lg text-base font-semibold text-[#E3000F] bg-[#E3000F]/10 border border-[#E3000F]/25 transition-colors">
+        <span>Landtagswahl 2027</span>
+        <span class="text-xs font-bold tracking-wider px-2 py-0.5 rounded-lg bg-[#E3000F] text-white">18. April</span>
+      </a>
+      <a href="#dialog" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-gray-800 hover:bg-gray-100 hover:text-[#E3000F] transition-colors">Dialog</a>
+      <div class="pt-2">
+        <a href="https://mitgliedwerden.spd.de/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link spd-gradient-btn spd-btn-uniform w-full px-4 py-3 rounded-lg text-base font-semibold text-white flex items-center justify-center gap-2">
+          <span>Mitglied werden</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HAUPTINHALT (REIN WEISSER HINTERGRUND) -->
+  <main id="top" style="position: relative; z-index: 10;" class="relative z-10 bg-white">
+
+    <!-- 1) HERO-SEKTION (#top) -->
+    <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32 overflow-hidden bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Linke Spalte: Botschaft & CTAs -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="reveal">
+              <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl text-gray-900 tracking-tight leading-[1.05]">
+                SPD <span class="text-[#E3000F]">Schönberg</span>
+              </h1>
+              <!-- Dynamischer Tipp-Text: Sätze werden unten im Script (TYPEWRITER_PHRASES) gepflegt -->
+              <p class="mt-3 sm:mt-4 font-display font-bold text-xl sm:text-2xl lg:text-3xl text-[#E3000F] leading-snug min-h-[3.5rem] sm:min-h-[4.5rem]" aria-live="off">
+                <span id="typewriterText"></span><span id="typewriterCursor" class="typewriter-cursor" aria-hidden="true"></span>
+              </p>
+            </div>
+
+            <p class="reveal text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl">
+              Wir gestalten unser Ostseebad und die Probstei für alle Generationen – nicht nur für wenige, sondern für alle. Freiheit, Gerechtigkeit und Solidarität im Herzen von Schönberg.
+            </p>
+
+            <!-- Action Buttons (gleiche Rundung rounded-lg) -->
+            <div class="reveal flex flex-wrap items-center gap-4 pt-1">
+              <a href="#team" class="spd-gradient-btn spd-btn-uniform px-6 py-3.5 rounded-lg font-semibold text-white text-sm sm:text-base inline-flex items-center gap-2.5">
+                <span>Unser Team kennenlernen</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                </svg>
+              </a>
+              <a href="#termine" class="spd-secondary-btn spd-btn-uniform px-6 py-3.5 rounded-lg font-semibold text-sm sm:text-base inline-flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-[#E3000F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                </svg>
+                <span>Nächste Termine</span>
+              </a>
+            </div>
+
+            <!-- Kennzahlen-Leiste -->
+            <div class="reveal grid grid-cols-2 gap-6 sm:gap-10 max-w-md pt-6 border-t border-gray-200">
+              <div>
+                <div class="font-bold text-xl sm:text-3xl text-gray-900">Seit 1919</div>
+                <div class="text-xs sm:text-sm text-gray-500 mt-0.5">Tradition in Schönberg</div>
+              </div>
+              <div>
+                <div class="font-bold text-xl sm:text-3xl text-[#E3000F]">5 Sitze</div>
+                <div class="text-xs sm:text-sm text-gray-500 mt-0.5">Starke Fraktion im Rat</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rechte Spalte: Highlight-Karte für nächsten Termin -->
+          <div class="lg:col-span-5 reveal">
+            <div class="glass-card group rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3 py-1 rounded-lg text-xs font-bold tracking-wider bg-[#E3000F] text-white">
+                Nächster Termin
+                </span>
+                <span class="text-xs font-semibold text-gray-500 tabular-nums">13.12.2026</span>
+              </div>
+
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-900 leading-snug mb-3">
+                Punsch und Politik – Jahresrückblick in Bildern
+              </h2>
+
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                Kommen Sie ins Gespräch mit unseren Gemeindevertreterinnen und Gemeindevertretern! Bei warmem Punsch blicken wir gemeinsam auf ein bewegtes Jahr für Schönberg und die Probstei zurück.
+              </p>
+
+              <!-- Datum/Zeit und Ort autark ohne graue Kachel -->
+              <div class="space-y-3.5 mb-7 pt-4 border-t border-gray-100">
+                <div class="flex items-start gap-3 text-sm">
+                  <svg class="w-5 h-5 text-[#E3000F] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                  </svg>
+                  <div>
+                    <div class="font-semibold text-gray-900">Sonntag, 13. Dezember 2026</div>
+                    <div class="text-xs text-gray-500">Beginn um 16:00 Uhr · Gäste herzlich willkommen</div>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 text-sm">
+                  <svg class="w-5 h-5 text-[#E3000F] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                  </svg>
+                  <div>
+                    <div class="font-semibold text-gray-900">Ostseebad Schönberg (Holstein)</div>
+                    <div class="text-xs text-gray-500">Offener Austausch mit Ortsverein &amp; Fraktion</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" data-event-id="punsch-2026" onclick="openCalendarSaveModal('punsch-2026')" class="event-save-btn spd-gradient-btn spd-btn-uniform flex-1 py-3 px-4 rounded-lg text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                  </svg>
+                  <span class="event-btn-label">Termin merken</span>
+                </button>
+                <a href="#termine" class="spd-secondary-btn spd-btn-uniform py-3 px-4 rounded-lg text-sm font-semibold inline-flex items-center justify-center">
+                  Alle Termine
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) SEKTION: UNSER TEAM – VORSTAND & FRAKTION (#team) -->
+    <section id="team" class="py-20 sm:py-24 border-t border-gray-200 bg-gray-50/70 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <div class="text-xs font-bold tracking-widest text-[#E3000F] mb-2">Gesichter der SPD Schönberg</div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-gray-900 tracking-tight">
+              Dein SPD-Team: <span class="text-[#E3000F]">Vorstand &amp; Fraktion</span>
+            </h2>
+            <p class="text-sm sm:text-base text-gray-600 mt-2 max-w-2xl">
+              Die Ansprechpartnerinnen und Ansprechpartner aus unserem Ortsvorstand und der SPD-Fraktion in der Gemeindevertretung Schönberg.
+            </p>
+          </div>
+
+          <!-- Filter & Slider-Steuerung (ohne Auto-Slider-Button) -->
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <div id="spdTeamFilterBar" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-lg bg-white border border-gray-200 shadow-sm">
+              <button type="button" data-role="alle" class="spd-team-filter spd-btn-uniform px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold bg-[#E3000F] text-white transition-all cursor-pointer">
+                Alle
+              </button>
+              <button type="button" data-role="vorstand" class="spd-team-filter spd-btn-uniform px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold text-gray-700 hover:bg-gray-100 transition-all cursor-pointer inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-gray-600"></span>
+                <span>Ortsvorstand</span>
+              </button>
+              <button type="button" data-role="fraktion" class="spd-team-filter spd-btn-uniform px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold text-gray-700 hover:text-[#E3000F] hover:bg-gray-100 transition-all cursor-pointer inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#E3000F]"></span>
+                <span>Fraktion</span>
+              </button>
+            </div>
+
+            <!-- Links / Rechts Steuerung -->
+            <div class="inline-flex items-center gap-1.5 p-1.5 rounded-lg bg-white border border-gray-200 shadow-sm">
+              <button id="spdCarouselPrev" type="button" aria-label="Slider nach links bewegen" title="Nach links bewegen" class="spd-btn-uniform w-9 h-9 rounded-lg bg-gray-100 hover:bg-[#E3000F] text-gray-700 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                </svg>
+              </button>
+              <button id="spdCarouselNext" type="button" aria-label="Slider nach rechts bewegen" title="Nach rechts bewegen" class="spd-btn-uniform w-9 h-9 rounded-lg bg-gray-100 hover:bg-[#E3000F] text-gray-700 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endlos-Slider Viewport -->
+      <div class="max-w-[92rem] mx-auto px-2 sm:px-6 reveal">
+        <div id="spdCarouselViewport" class="spd-carousel-viewport py-3">
+          <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-12 spd-carousel-edge-left z-20"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-12 spd-carousel-edge-right z-20"></div>
+          <div id="spdCarouselTrack" class="spd-carousel-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) SEKTION: AKTUELLE MELDUNGEN (#meldungen) -->
+    <section id="meldungen" class="py-20 sm:py-24 border-t border-gray-200 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="text-xs font-bold tracking-widest text-[#E3000F] mb-2">Aktuelles aus Kreis &amp; Gemeinde</div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-gray-900 tracking-tight">
+              Aktuelle <span class="text-[#E3000F]">Meldungen</span>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-gray-600 max-w-xl">
+            Hier erscheinen immer die neuesten Berichte, Beschlüsse und Informationen aus unserem Ortsverein Schönberg und der Kreispolitik.
+          </p>
+        </div>
+
+        <!-- Neueste Meldung: Haushalt für 2027 beschlossen -->
+        <article class="glass-card rounded-2xl p-6 sm:p-9 lg:p-10 reveal">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-lg text-xs font-bold tracking-wider bg-[#E3000F] text-white">
+                Aktuellste Meldung
+              </span>
+              <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-red-50 text-[#E3000F] border border-red-200">
+                Kreishaushalt 2027 · Schönberg &amp; Kreis Plön
+              </span>
+            </div>
+            <span class="text-xs font-semibold text-gray-500 tabular-nums">08. Dezember 2026</span>
+          </div>
+
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-900 tracking-tight leading-snug mb-6">
+            Haushalt für 2027 beschlossen
+          </h3>
+
+          <div class="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed max-w-4xl">
+            <p>
+              Die Finanzlage des Kreises ist ernst. Für 2027 rechnet der Haushalt mit einem Defizit von rund 27 Millionen Euro. Auch in dieser Lage setzen wir klare Schwerpunkte für Kinder und Familien.
+            </p>
+            <p>
+              Die Perspektivklassen in Preetz und Schönberg werden drei weitere Jahre mit je 30.000 Euro pro Jahr gefördert und die sechs Familienzentren bekommen künftig 8.000 statt 2.000 Euro Projektmittel im Jahr.
+            </p>
+            <p>
+              Zur Wahrheit gehört auch eine Entscheidung, die uns nicht leichtgefallen ist: Bisher zahlen Eltern nichts für das Deutschlandticket ihrer Kinder zur Schule. Ab dem Schuljahr 2027/28 gibt es einen Eigenanteil von einem Drittel des Deutschlandtickets im Monat. Grund ist die Haushaltslage, denn das Land erwartet vom Kreis weitere Einsparungen. Damit die Belastung fair bleibt, haben wir uns für zwei Dinge eingesetzt: Geschwisterkinder zahlen nur die Hälfte. Und für Familien mit wenig Geld soll eine Sozialstaffel kommen. Das Ticket gilt dabei nicht nur auf dem Schulweg, sondern bundesweit in Bus und Bahn, auch in der Freizeit.
+            </p>
+            <p>
+              Gute Nachrichten gibt es für das Ehrenamt: Aus dem Überschuss der Förde Sparkasse gehen über 172.000 Euro an mehr als 60 Vereine und Initiativen im ganzen Kreis. Dazu gehören Jugendfeuerwehren, Sportvereine, Tierschutz, Museen und Projekte wie „Gemeinsam gegen Einsamkeit“ der AWO Schönkirchen. Diesen Vorschlag haben alle sechs demokratische Fraktionen gemeinsam eingebracht.
+            </p>
+          </div>
+
+          <!-- Kompakte Kernpunkte auf einen Blick -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-8 pt-6 border-t border-gray-100">
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+              <div class="text-xs font-bold tracking-wider text-[#E3000F]">Schönberg &amp; Preetz</div>
+              <div class="font-bold text-base text-gray-900 mt-1">30.000 € / Jahr</div>
+              <div class="text-xs text-gray-600 mt-0.5">Förderung der Perspektivklassen für 3 weitere Jahre</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+              <div class="text-xs font-bold tracking-wider text-[#E3000F]">Familienzentren</div>
+              <div class="font-bold text-base text-gray-900 mt-1">8.000 € statt 2.000 €</div>
+              <div class="text-xs text-gray-600 mt-0.5">Jährliche Projektmittel für die sechs Familienzentren</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+              <div class="text-xs font-bold tracking-wider text-[#E3000F]">Deutschlandticket</div>
+              <div class="font-bold text-base text-gray-900 mt-1">Geschwister 50 %</div>
+              <div class="text-xs text-gray-600 mt-0.5">Plus Sozialstaffel &amp; bundesweite Freizeit-Nutzung</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+              <div class="text-xs font-bold tracking-wider text-[#E3000F]">Ehrenamt &amp; Vereine</div>
+              <div class="font-bold text-base text-gray-900 mt-1">Über 172.000 €</div>
+              <div class="text-xs text-gray-600 mt-0.5">Für mehr als 60 Vereine &amp; Initiativen im Kreis</div>
+            </div>
+          </div>
+
+          <!-- Aktionen -->
+          <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="openArticleModal('haushalt-2027')" class="spd-secondary-btn spd-btn-uniform px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 text-[#E3000F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+              </svg>
+              <span>Im Lesemodus öffnen</span>
+            </button>
+
+            <button type="button" onclick="copyArticleSummary('haushalt-2027')" class="spd-secondary-btn spd-btn-uniform px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+              </svg>
+              <span>Text kopieren</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4) SEKTION: TERMINE & VERANSTALTUNGEN (#termine) -->
+    <section id="termine" class="py-20 sm:py-24 border-t border-gray-200 bg-gray-50/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="text-xs font-bold tracking-widest text-[#E3000F] mb-2">Kalender &amp; Begegnungen</div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-gray-900 tracking-tight">
+              Kommende <span class="text-[#E3000F]">Termine vor Ort</span>
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-gray-600 max-w-xl">
+            Speichere dir unsere nächsten Veranstaltungen, Infostände und Wahltermine direkt in deinem Kalender.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Termin 1: Infostand am 12. Dezember -->
+          <div class="glass-card group rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#E3000F] text-white tabular-nums">
+                  Sa, 12. Dez 2026 · 10:00 Uhr
+                </span>
+                <span class="text-xs font-medium text-gray-500">Infostand</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-gray-900 mb-2">
+                SPD Infostand vor Edeka Alpen
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                Kommen Sie auf dem Wochenend-Einkauf mit Mitgliedern von Ortsvorstand und Fraktion ins Gespräch über aktuelle Themen in Schönberg.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+              <span class="text-xs text-gray-500">24217 Ostseebad Schönberg</span>
+              <button type="button" data-event-id="infostand-2026" onclick="openCalendarSaveModal('infostand-2026')" class="event-save-btn spd-gradient-btn spd-btn-uniform px-4 py-2.5 rounded-lg text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+                <span class="event-btn-label">Termin merken</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Termin 2 -->
+          <div class="glass-card group rounded-2xl p-6 sm:p-7 flex flex-col justify-between border-[#E3000F]/35">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#E3000F] text-white tabular-nums">
+                  So, 13. Dez 2026 · 16:00 Uhr
+                </span>
+                <span class="text-xs font-medium text-gray-500">Jahresabschluss</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-gray-900 mb-2">
+                Punsch und Politik – Jahresrückblick in Bildern
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                Gemütlicher Jahresausklang bei warmem Punsch mit Bildern aus einem bewegten Jahr und offenem Dialog mit Vorstand und Fraktion.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+              <span class="text-xs text-gray-500">Ostseebad Schönberg</span>
+              <button type="button" data-event-id="punsch-2026" onclick="openCalendarSaveModal('punsch-2026')" class="event-save-btn spd-gradient-btn spd-btn-uniform px-4 py-2.5 rounded-lg text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+                <span class="event-btn-label">Termin merken</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Termin 3 -->
+          <div class="glass-card group rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#E3000F] text-white tabular-nums">
+                  Fr, 22. Jan 2027 · 18:00 Uhr
+                </span>
+                <span class="text-xs font-medium text-gray-500">Tradition</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-gray-900 mb-2">
+                Traditionelles SPD-Grünkohlessen
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                Geselliger Auftakt ins politische Jahr 2027 mit Gästen aus der Gemeinde Schönberg, der Probstei und dem Kreisverband Plön.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+              <span class="text-xs text-gray-500">Ostseebad Schönberg</span>
+              <button type="button" data-event-id="gruenkohl-2027" onclick="openCalendarSaveModal('gruenkohl-2027')" class="event-save-btn spd-gradient-btn spd-btn-uniform px-4 py-2.5 rounded-lg text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+                <span class="event-btn-label">Termin merken</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Termin 4 -->
+          <div class="glass-card group rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#E3000F] text-white tabular-nums">
+                  So, 18. Apr 2027 · 08:00–18:00 Uhr
+                </span>
+                <span class="text-xs font-medium text-gray-500">Landtagswahl</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-gray-900 mb-2">
+                Landtagswahl Schleswig-Holstein 2027
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                Wahl zum 21. Schleswig-Holsteinischen Landtag im Wahlkreis 15 (Plön-Nord) mit unserer Direktkandidatin Inken Kuhn.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+              <span class="text-xs text-gray-500">Wahllokale in Schönberg</span>
+              <button type="button" data-event-id="ltw-2027" onclick="openCalendarSaveModal('ltw-2027')" class="event-save-btn spd-gradient-btn spd-btn-uniform px-4 py-2.5 rounded-lg text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+                <span class="event-btn-label">Termin merken</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) SEKTION: KOMPAKTER BEREICH LANDTAGSWAHL 2027 & INKEN KUHN (#landtagswahl) -->
+    <section id="landtagswahl" class="py-16 sm:py-20 border-t border-gray-200 bg-gray-50/70 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="glass-card rounded-2xl p-6 sm:p-9 relative overflow-hidden reveal">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- 1) Porträt von Inken Kuhn -->
+            <div class="lg:col-span-3 flex justify-center">
+              <div class="relative w-44 sm:w-48 aspect-[4/5] rounded-xl overflow-hidden border border-gray-200 bg-red-50">
+                <div id="inkenPortraitSvgHost" class="inken-svg-host absolute inset-0 w-full h-full"></div>
+                <img src="inken.jpg" alt="Porträt Inken Kuhn – Direktkandidatin Wahlkreis 15 Plön-Nord" onerror="handleInkenPortraitFallback(this)" class="relative z-[1] w-full h-full object-cover object-top" />
+                <div aria-hidden="true" style="background: linear-gradient(to top, rgba(17,24,39,0.75) 0%, rgba(17,24,39,0.12) 32%, transparent 60%);" class="absolute inset-0 z-[2] pointer-events-none"></div>
+                <div class="absolute bottom-2.5 inset-x-2.5 px-2.5 py-1.5 rounded-lg bg-white/95 backdrop-blur-md border border-gray-200 text-center z-10 shadow-sm">
+                  <div class="font-display font-bold text-xs text-gray-900 leading-tight">Inken Kuhn</div>
+                  <div class="text-[10px] font-semibold text-[#E3000F]">Wahlkreis 15 · Plön-Nord</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2) Kompakte Vorstellung & Direktlink -->
+            <div class="lg:col-span-5 space-y-3.5 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-red-50 border border-red-200 text-[#E3000F] text-[11px] font-bold tracking-wider">
+                <span>Landtagswahl SH · 18. April 2027</span>
+              </div>
+
+              <h2 class="font-display font-black text-2xl sm:text-3xl text-gray-900 tracking-tight leading-tight">
+                Unsere Direktkandidatin: <span class="text-[#E3000F]">Inken Kuhn</span>
+              </h2>
+
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Als SPD-Direktkandidatin im Wahlkreis 15 (Plön-Nord) vertritt <strong class="text-gray-900">Inken Kuhn</strong> (Dipl.-Agraringenieurin &amp; stellv. SPD-Kreisvorsitzende aus Laboe) Schönberg und die gesamte Probstei für die Landtagswahl am 18. April 2027.
+              </p>
+
+              <div class="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <a href="https://inken-kuhn.sh/" target="_blank" rel="noopener noreferrer" class="spd-gradient-btn spd-btn-uniform px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-2">
+                  <span>Mehr über Inken Kuhn (inken-kuhn.sh)</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+                <button type="button" data-event-id="ltw-2027" onclick="openCalendarSaveModal('ltw-2027')" class="event-save-btn spd-secondary-btn spd-btn-uniform px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+                  <svg class="w-4 h-4 text-[#E3000F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                  </svg>
+                  <span class="event-btn-label">Wahltermin merken</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3) Kompakter Live-Countdown (Tage, Stunden, Minuten, Sekunden) -->
+            <div class="lg:col-span-4">
+              <div class="p-4 sm:p-5 rounded-xl bg-gray-50 border border-gray-200">
+                <div class="text-[11px] font-bold tracking-widest text-gray-600 mb-3 text-center">
+                  Countdown · 18. April 2027
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center">
+                  <div class="px-2 py-3 rounded-lg bg-white border border-gray-200">
+                    <div id="ltwDays" class="font-extrabold text-xl sm:text-2xl countdown-digit-silver tabular-nums leading-none">495</div>
+                    <div class="text-[10px] font-semibold text-gray-500 mt-1.5">Tage</div>
+                  </div>
+                  <div class="px-2 py-3 rounded-lg bg-white border border-gray-200">
+                    <div id="ltwHours" class="font-extrabold text-xl sm:text-2xl countdown-digit-silver tabular-nums leading-none">16</div>
+                    <div class="text-[10px] font-semibold text-gray-500 mt-1.5">Std</div>
+                  </div>
+                  <div class="px-2 py-3 rounded-lg bg-white border border-gray-200">
+                    <div id="ltwMinutes" class="font-extrabold text-xl sm:text-2xl countdown-digit-silver tabular-nums leading-none">32</div>
+                    <div class="text-[10px] font-semibold text-gray-500 mt-1.5">Min</div>
+                  </div>
+                  <div class="px-2 py-3 rounded-lg bg-white border border-[#E3000F]/45">
+                    <div id="ltwSeconds" class="font-extrabold text-xl sm:text-2xl countdown-digit-red tabular-nums leading-none">00</div>
+                    <div class="text-[10px] font-semibold text-gray-500 mt-1.5">Sek</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) SEKTION: MITMACHEN & BÜRGERDIALOG (#dialog) -->
+    <section id="dialog" class="py-20 sm:py-28 border-t border-gray-200 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-2xl p-7 sm:p-12 relative overflow-hidden reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Linke Info-Seite -->
+            <div class="lg:col-span-5 space-y-6">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-bold tracking-wider bg-red-50 text-[#E3000F] border border-red-200">
+                Bürgerdialog &amp; Engagement
+              </span>
+
+              <h2 class="font-display font-black text-3xl sm:text-4xl text-gray-900 tracking-tight leading-tight">
+                Deine Stimme macht <span class="text-[#E3000F]">Fortschritt möglich.</span>
+              </h2>
+
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                Du hast ein Anliegen im Ortsteil, eine Idee für die Gemeindevertretung oder möchtest einfach unverbindlich bei uns hineinschnuppern? Schreib uns direkt – ganz ohne Parteibuchpflicht!
+              </p>
+
+              <div class="space-y-4 pt-2">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-[#E3000F] shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900 text-sm">Direkter Draht zur Fraktion</h4>
+                    <p class="text-xs text-gray-500 mt-0.5">Wir nehmen deine Hinweise mit in die Ausschüsse von Schönberg.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <div class="w-9 h-9 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-[#E3000F] shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900 text-sm">Offene Sitzungen &amp; Stammtische</h4>
+                    <p class="text-xs text-gray-500 mt-0.5">Lerne uns beim Punsch, Infostand oder einer Sitzung persönlich kennen.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Prominente Beitritts-Box -->
+              <div class="p-5 rounded-xl bg-red-50/70 border border-red-200 space-y-3">
+                <div class="text-xs font-bold tracking-wider text-[#E3000F]">Du willst direkt dabei sein?</div>
+                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                  Unterstütze soziale Demokratie in Schönberg, in Schleswig-Holstein und im Bund – unkompliziert online über das offizielle Beitrittsportal der SPD.
+                </p>
+                <a href="https://mitgliedwerden.spd.de/" target="_blank" rel="noopener noreferrer" class="spd-gradient-btn spd-btn-uniform w-full py-3 px-5 rounded-lg text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                  <span>Jetzt Mitglied werden</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Rechte Formular-Seite -->
+            <div class="lg:col-span-7">
+              <form id="citizenForm" class="space-y-4 bg-gray-50/80 p-6 sm:p-8 rounded-xl border border-gray-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="citizenName" class="block text-xs font-semibold tracking-wider text-gray-600 mb-1.5">Dein Name *</label>
+                    <input type="text" id="citizenName" required placeholder="Max Mustermann" class="w-full px-4 py-3 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-[#E3000F] focus:ring-1 focus:ring-[#E3000F] transition-colors" />
+                  </div>
+                  <div>
+                    <label for="citizenEmail" class="block text-xs font-semibold tracking-wider text-gray-600 mb-1.5">E-Mail-Adresse *</label>
+                    <input type="email" id="citizenEmail" required placeholder="name@beispiel.de" class="w-full px-4 py-3 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-[#E3000F] focus:ring-1 focus:ring-[#E3000F] transition-colors" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="citizenTopic" class="block text-xs font-semibold tracking-wider text-gray-600 mb-1.5">Worum geht es?</label>
+                  <select id="citizenTopic" class="w-full px-4 py-3 rounded-lg bg-white border border-gray-300 text-gray-900 text-sm focus:outline-none focus:border-[#E3000F] focus:ring-1 focus:ring-[#E3000F] transition-colors">
+                    <option value="anregung">Idee oder Anregung für Schönberg</option>
+                    <option value="mitgliedschaft">Interesse an einer SPD-Mitgliedschaft</option>
+                    <option value="termin">Anmeldung / Frage zu einer Veranstaltung</option>
+                    <option value="fraktion">Nachricht an die SPD-Fraktion</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="citizenMessage" class="block text-xs font-semibold tracking-wider text-gray-600 mb-1.5">Deine Nachricht *</label>
+                  <textarea id="citizenMessage" rows="4" required placeholder="Schreibe uns dein Anliegen für Schönberg oder die Probstei..." class="w-full px-4 py-3 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder-gray-400 text-sm focus:outline-none focus:border-[#E3000F] focus:ring-1 focus:ring-[#E3000F] transition-colors"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                  <p class="text-xs text-gray-500">
+                    Deine Angaben werden vertraulich an den Ortsverein übermittelt.
+                  </p>
+                  <button type="submit" class="spd-gradient-btn spd-btn-uniform px-6 py-3 rounded-lg text-sm font-semibold text-white inline-flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                    <span>Nachricht absenden</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Erfolgsmeldung -->
+                <div id="citizenSuccess" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-sm flex items-start gap-3">
+                  <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                  </svg>
+                  <div>
+                    <strong class="font-semibold block">Vielen Dank für deine Nachricht!</strong>
+                    <span>Der SPD Ortsverein Schönberg hat deine Zuschrift erhalten und meldet sich zeitnah bei dir zurück.</span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER & IMPRESSUM MIT WAHRZEICHEN-SKYLINE VON SCHÖNBERG IM HINTERGRUND -->
+  <footer id="impressum" style="position: relative; z-index: 10;" class="relative z-10 border-t border-gray-200 bg-white overflow-hidden pt-16 pb-28 sm:pb-40 lg:pb-48">
+
+    <!-- SKYLINE-HINTERGRUND: SCHÖNBERGER KIRCHE, HISTORISCHES GEBÄUDE, WINDMÜHLE & ORTSSCHILD -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex justify-center overflow-hidden select-none">
+      <svg viewBox="0 0 1200 390" class="w-full max-w-7xl h-auto opacity-85 sm:opacity-95" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="skylineGlow" cx="50%" cy="85%" r="55%">
+            <stop offset="0%" stop-color="#E3000F" stop-opacity="0.1" />
+            <stop offset="60%" stop-color="#B8000C" stop-opacity="0.03" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="groundGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E3000F" stop-opacity="0.12" />
+            <stop offset="50%" stop-color="#E3000F" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#E3000F" stop-opacity="0.12" />
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="600" cy="340" rx="560" ry="170" fill="url(#skylineGlow)" />
+
+        <!-- 1. LINKS: SCHÖNBERGER KIRCHE MIT TURMUHR & GOLDENEM WETTERFISCH -->
+        <g id="schoenberg-kirche">
+          <line x1="126" y1="22" x2="126" y2="54" stroke="#374151" stroke-width="2.4" stroke-linecap="round" />
+          <g transform="translate(106, 16)">
+            <ellipse cx="18" cy="8" rx="13" ry="5.5" fill="#EAB308" />
+            <polygon points="30,8 40,2.5 40,13.5" fill="#EAB308" />
+            <circle cx="11" cy="6.8" r="1.1" fill="#111827" />
+          </g>
+
+          <circle cx="126" cy="68" r="16" fill="#6B7B7B" />
+          <polygon points="103,95 149,95 137,78 115,78" fill="#5D6D6D" />
+          <rect x="108" y="95" width="36" height="5" fill="#7D8E8E" />
+
+          <rect x="111" y="100" width="30" height="26" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5" />
+          <line x1="118.5" y1="100" x2="118.5" y2="126" stroke="#6B7280" stroke-width="1.4" />
+          <line x1="126" y1="100" x2="126" y2="126" stroke="#6B7280" stroke-width="1.4" />
+          <line x1="133.5" y1="100" x2="133.5" y2="126" stroke="#6B7280" stroke-width="1.4" />
+
+          <polygon points="78,182 174,182 146,126 106,126" fill="#6E7F7D" />
+          <line x1="78" y1="182" x2="174" y2="182" stroke="#4B5563" stroke-width="2" />
+
+          <rect x="78" y="182" width="96" height="178" fill="#B56E40" />
+          <rect x="166" y="182" width="8" height="178" fill="#9A5930" />
+
+          <rect x="109" y="198" width="34" height="34" rx="2" fill="#111827" stroke="#4B5563" stroke-width="1.2" />
+          <circle cx="126" cy="215" r="13.5" fill="none" stroke="#FACC15" stroke-width="1.6" />
+          <line x1="126" y1="215" x2="126" y2="205" stroke="#FACC15" stroke-width="1.6" stroke-linecap="round" />
+          <line x1="126" y1="215" x2="133" y2="220" stroke="#FACC15" stroke-width="1.6" stroke-linecap="round" />
+
+          <polygon points="174,230 202,230 222,190 385,190 416,252 174,252" fill="#8C382B" />
+          <rect x="174" y="252" width="242" height="108" fill="#B56E40" />
+          <polygon points="228,252 280,204 332,252" fill="#B56E40" stroke="#8C382B" stroke-width="2" />
+
+          <path d="M188,342 L188,292 A13,18 0 0,1 214,292 L214,342 Z" fill="#FDE047" fill-opacity="0.92" />
+          <path d="M225,342 L225,292 A13,18 0 0,1 251,292 L251,342 Z" fill="#FDE047" fill-opacity="0.92" />
+          <path d="M322,342 L322,292 A13,18 0 0,1 348,292 L348,342 Z" fill="#FDE047" fill-opacity="0.92" />
+          <path d="M362,342 L362,292 A13,18 0 0,1 388,292 L388,342 Z" fill="#FDE047" fill-opacity="0.92" />
+
+          <path d="M262,360 L262,318 A22,22 0 0,1 306,318 L306,360 Z" fill="#1F3A3D" />
+        </g>
+
+        <!-- 2. MITTE-LINKS: GELBES HISTORISCHES GEBÄUDE MIT SCHWEIFGIEBEL -->
+        <g id="historisches-gebaeude" transform="translate(6, 0)">
+          <path d="M412,360 L412,262 Q412,228 456,225 Q470,182 522,175 L522,144 Q522,132 536,132 Q550,132 550,144 L550,175 Q602,182 616,225 Q660,228 660,262 L660,360 Z" fill="#F3D060" />
+
+          <line x1="466" y1="224" x2="466" y2="360" stroke="#FFFFFF" stroke-width="2.2" />
+          <line x1="504" y1="184" x2="504" y2="360" stroke="#FFFFFF" stroke-width="2.2" />
+          <line x1="568" y1="184" x2="568" y2="360" stroke="#FFFFFF" stroke-width="2.2" />
+          <line x1="606" y1="224" x2="606" y2="360" stroke="#FFFFFF" stroke-width="2.2" />
+          <line x1="412" y1="286" x2="660" y2="286" stroke="#FFFFFF" stroke-width="2.2" />
+
+          <rect x="513" y="192" width="18" height="24" rx="1" fill="#FFFFFF" />
+          <rect x="541" y="192" width="18" height="24" rx="1" fill="#FFFFFF" />
+
+          <rect x="476" y="236" width="18" height="34" rx="1" fill="#FFFFFF" />
+          <rect x="513" y="236" width="18" height="34" rx="1" fill="#FFFFFF" />
+          <rect x="541" y="236" width="18" height="34" rx="1" fill="#FFFFFF" />
+          <rect x="578" y="236" width="18" height="34" rx="1" fill="#FFFFFF" />
+
+          <rect x="424" y="302" width="16" height="26" rx="1" fill="#FFFFFF" />
+          <rect x="444" y="302" width="16" height="26" rx="1" fill="#FFFFFF" />
+
+          <rect x="476" y="302" width="18" height="34" rx="1" fill="#FFFFFF" />
+          <path d="M510,360 L510,322 A26,26 0 0,1 562,322 L562,360 Z" fill="#FFFFFF" />
+          <rect x="578" y="302" width="18" height="34" rx="1" fill="#FFFFFF" />
+
+          <rect x="612" y="302" width="16" height="26" rx="1" fill="#FFFFFF" />
+          <rect x="632" y="302" width="16" height="26" rx="1" fill="#FFFFFF" />
+        </g>
+
+        <!-- 3. MITTE-RECHTS: GRAUE WINDMÜHLE MIT ROTER WINDROSEN-NABE -->
+        <g id="schoenberg-windmuehle" transform="translate(8, 0)">
+          <path d="M674,364 L718,176 C722,150 766,150 770,176 L814,364 Z" fill="#6E7073" />
+          <path d="M718,176 C722,150 766,150 770,176 L773,190 L715,190 Z" fill="#5B5D60" />
+
+          <polyline points="722,188 696,196 696,162 715,188" fill="none" stroke="#1F3A3D" stroke-width="5" stroke-linejoin="round" />
+          <g transform="translate(696, 152)">
+            <circle cx="0" cy="0" r="22" fill="#E5E7EB" fill-opacity="0.65" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="5 4" />
+            <circle cx="0" cy="0" r="7" fill="#E3000F" />
+          </g>
+
+          <polygon points="756,168 784,68 794,71 768,172" fill="#7D828A" />
+          <polygon points="764,174 812,248 802,254 755,179" fill="#7D828A" />
+          <circle cx="761" cy="173" r="6" fill="#4B5563" />
+        </g>
+
+        <!-- 4. RECHTS: ORTSSCHILD „SCHÖNBERGER STRAND“ MIT SH- & EU-FLAGGE -->
+        <g id="ortsschild-schoenberger-strand">
+          <line x1="854" y1="62" x2="858" y2="365" stroke="#27272A" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="1036" y1="58" x2="1040" y2="365" stroke="#27272A" stroke-width="3.5" stroke-linecap="round" />
+
+          <g transform="translate(856, 65)">
+            <rect x="0" y="0" width="52" height="10" fill="#0055A4" />
+            <rect x="0" y="10" width="52" height="10" fill="#FFFFFF" />
+            <rect x="0" y="20" width="52" height="10" fill="#E3000F" />
+            <rect x="0" y="0" width="52" height="30" fill="none" stroke="#D1D5DB" stroke-width="0.8" />
+            <path d="M18,6 L34,6 L34,17 C34,22 26,25 26,25 C26,25 18,22 18,17 Z" fill="#FACC15" stroke="#18181B" stroke-width="0.9" />
+            <line x1="26" y1="6" x2="26" y2="24" stroke="#0055A4" stroke-width="1.5" />
+          </g>
+
+          <g transform="translate(1038, 61)">
+            <rect x="0" y="0" width="66" height="42" fill="#003399" />
+            <g fill="#FFCC00" transform="translate(33, 21)">
+              <circle cx="0" cy="-12" r="1.6" />
+              <circle cx="6" cy="-10.4" r="1.6" />
+              <circle cx="10.4" cy="-6" r="1.6" />
+              <circle cx="12" cy="0" r="1.6" />
+              <circle cx="10.4" cy="6" r="1.6" />
+              <circle cx="6" cy="10.4" r="1.6" />
+              <circle cx="0" cy="12" r="1.6" />
+              <circle cx="-6" cy="10.4" r="1.6" />
+              <circle cx="-10.4" cy="6" r="1.6" />
+              <circle cx="-12" cy="0" r="1.6" />
+              <circle cx="-10.4" cy="-6" r="1.6" />
+              <circle cx="-6" cy="-10.4" r="1.6" />
+            </g>
+          </g>
+
+          <rect x="855" y="108" width="182" height="42" rx="3" fill="#F4F4F5" stroke="#27272A" stroke-width="3" />
+          <text x="946" y="135" text-anchor="middle" font-family="Fira Sans, Arial, sans-serif" font-weight="700" font-size="16.5" letter-spacing="-0.2" fill="#18181B">
+            Schönberger Strand
+          </text>
+        </g>
+
+        <rect x="40" y="360" width="1120" height="3" rx="1.5" fill="url(#groundGrad)" />
+      </svg>
+    </div>
+
+    <!-- FOOTER-INHALT & IMPRESSUM IN HELLER KARTE -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="rounded-2xl bg-white/92 backdrop-blur-md border border-gray-200 shadow-sm p-6 sm:p-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-8 border-b border-gray-200">
+          <!-- Brand Info -->
+          <div class="md:col-span-5 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-[#E3000F] flex items-center justify-center font-display font-extrabold text-white text-sm">
+                SPD
+              </div>
+              <div>
+                <div class="font-display font-bold text-gray-900">SPD Ortsverein Schönberg</div>
+                <div class="text-xs text-gray-500">Ostseebad Schönberg · Probstei · Kreis Plön</div>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed max-w-md">
+              Sozialdemokratische Politik für Schönberg seit 1919. Gemeinsam mit unseren Bürgerinnen und Bürgern gestalten wir eine lebenswerte, gerechte und zukunftsfähige Gemeinde an der Ostsee.
+            </p>
+            <div class="pt-1">
+              <a href="#landtagswahl" class="spd-btn-uniform inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-xs font-semibold text-[#E3000F] transition-colors">
+                <span class="w-2 h-2 rounded-full bg-[#E3000F]"></span>
+                <span>Landtagswahl SH am 18. April 2027 · Direktkandidatin Inken Kuhn</span>
+              </a>
+            </div>
+          </div>
+
+                      <!-- Social Media -->
+            <div class="pt-2 flex items-center gap-3">
+              <a href="https://www.instagram.com/spd_ortsverein_schoenberg/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                 class="w-10 h-10 rounded-lg border border-gray-300 bg-white flex items-center justify-center text-gray-700 hover:text-[#E3000F] hover:border-[#E3000F] hover:bg-red-50 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+
+              <a href="https://mastodon.social/@spdschoenberg" target="_blank" rel="me noopener noreferrer" aria-label="Mastodon"
+                 class="w-10 h-10 rounded-lg border border-gray-300 bg-white flex items-center justify-center text-gray-700 hover:text-[#E3000F] hover:border-[#E3000F] hover:bg-red-50 transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.3 13.9c-.3 1.6-2.8 3.3-5.7 3.7-1.5.2-3 .4-4.6.3-2.6-.1-4.6-.6-4.6-.6 0 .3 0 .5.1.7.3 2.4 2.4 2.5 4.4 2.6 2 .1 3.7-.5 3.7-.5l.1 1.7s-1.4.8-3.8.9c-1.3.1-2.9-.1-4.8-.6-4.1-1.1-4.8-5.5-4.9-9.9v-3.7c0-4.700 3.100-6.100 3.100-6.100C6.800 2.200 9.500 1.900 12.300 1.900h.1c2.800 0 5.500.3 7.100 1 0 0 3.100 1.400 3.100 6.100 0 0 0 3.500-.3 4.900zM18 8.800v5.800h-2.400V9c0-1.200-.5-1.800-1.500-1.800-1.100 0-1.600.7-1.600 2.100v3h-2.400v-3c0-1.400-.5-2.100-1.600-2.100-1 0-1.500.6-1.500 1.800v5.600H4.600V8.800c0-1.200.3-2.200.9-2.900.6-.7 1.500-1.100 2.600-1.100 1.300 0 2.300.5 2.900 1.500l.6 1 .6-1c.6-1 1.600-1.500 2.900-1.500 1.100 0 2 .4 2.600 1.100.6.700.9 1.700.9 2.900z" />
+                </svg>
+              </a>
+
+              <a href="https://www.facebook.com/SPD.Schoenberg" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                 class="w-10 h-10 rounded-lg border border-gray-300 bg-white flex items-center justify-center text-gray-700 hover:text-[#E3000F] hover:border-[#E3000F] hover:bg-red-50 transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.600c0-.9.3-1.500 1.600-1.500h1.600V4.400c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4v2.200H8v3h2.500V21h3z" />
+                </svg>
+              </a>
+            </div>
+
+          <!-- Gliederungen -->
+          <div class="md:col-span-4 space-y-3">
+            <h4 class="text-xs font-bold tracking-wider text-gray-900">SPD Gliederungen &amp; Wahlen</h4>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>
+                <a href="https://inken-kuhn.sh/" target="_blank" rel="noopener noreferrer" class="hover:text-[#E3000F] transition-colors inline-flex items-center gap-1.5 font-medium text-gray-900">
+                  <span>Inken Kuhn – Landtagswahl 2027 (WK 15)</span>
+                  <svg class="w-3.5 h-3.5 text-[#E3000F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.spd-kreis-ploen.de" target="_blank" rel="noopener noreferrer" class="hover:text-[#E3000F] transition-colors inline-flex items-center gap-1.5">
+                  <span>SPD Kreisverband Plön</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.spd-schleswig-holstein.de" target="_blank" rel="noopener noreferrer" class="hover:text-[#E3000F] transition-colors inline-flex items-center gap-1.5">
+                  <span>SPD Landesverband Schleswig-Holstein</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.spd.de" target="_blank" rel="noopener noreferrer" class="hover:text-[#E3000F] transition-colors inline-flex items-center gap-1.5">
+                  <span>SPD Bundespartei (spd.de)</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Rechtliches & Impressum -->
+          <div class="md:col-span-3 space-y-3">
+            <h4 class="text-xs font-bold tracking-wider text-gray-900">Impressum &amp; Rechtliches</h4>
+            <p class="text-xs text-gray-500 leading-relaxed">
+              SPD Ortsverein Schönberg (Holstein)<br />
+              Vorsitzender: Rainer Kruse<br />
+              24217 Ostseebad Schönberg
+            </p>
+            <ul class="space-y-2 text-sm text-gray-600 pt-1">
+              <li>
+                <a href="https://mitgliedwerden.spd.de/" target="_blank" rel="noopener noreferrer" class="hover:text-[#E3000F] transition-colors inline-flex items-center gap-1.5 font-medium text-gray-900">
+                  <span>Mitglied werden</span>
+                  <svg class="w-3.5 h-3.5 text-[#E3000F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                </a>
+              </li>
+              <li>
+                <button type="button" onclick="openLegalModal('impressum')" class="hover:text-[#E3000F] transition-colors cursor-pointer text-left">Vollständiges Impressum</button>
+              </li>
+              <li>
+                <button type="button" onclick="openLegalModal('datenschutz')" class="hover:text-[#E3000F] transition-colors cursor-pointer text-left">Datenschutzerklärung</button>
+              </li>
+              <li>
+                <button type="button" onclick="openJoinModal()" class="hover:text-[#E3000F] transition-colors cursor-pointer text-left">Kontakt aufnehmen</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+          <div>&copy; 2026 SPD Ortsverein Schönberg (Holstein). Alle Rechte vorbehalten.</div>
+          <div>Freiheit · Gerechtigkeit · Solidarität · Ostseebad &amp; Schönberger Strand</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UNIVERSELLES MODAL-SYSTEM (Z-INDEX 100) -->
+  <div id="modalBackdrop" style="z-index: 100;" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm transition-opacity">
+    <div id="modalContainer" class="w-full max-w-2xl rounded-2xl bg-white border border-gray-200 shadow-2xl overflow-hidden relative transform transition-all max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <div id="modalBadge" class="text-xs font-bold tracking-wider text-[#E3000F]">SPD Schönberg</div>
+        <button type="button" onclick="closeModal()" aria-label="Dialog schließen" class="spd-secondary-btn spd-btn-uniform p-2 rounded-lg transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 sm:p-8 overflow-y-auto space-y-4 text-gray-700"></div>
+    </div>
+  </div>
+
+  <!-- TOAST-BENACHRICHTIGUNG (Z-INDEX 110) -->
+  <div id="toastNotification" style="z-index: 110;" class="fixed bottom-6 right-6 z-[110] hidden max-w-sm rounded-xl bg-white border border-gray-200 p-4 shadow-xl text-gray-900">
+    <div class="flex items-start gap-3">
+      <div class="w-8 h-8 rounded-lg bg-[#E3000F] flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+        </svg>
+      </div>
+      <div class="text-xs sm:text-sm">
+        <div id="toastTitle" class="font-bold text-gray-900">Termin vorgemerkt</div>
+        <div id="toastText" class="text-gray-600 mt-0.5">Die Termindaten wurden gespeichert.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: INTERAKTIVITÄT, ENDLOS-SLIDER & KALENDER-EXPORT -->
+  <script>
+    // ========================================================================
+    // 1. UI-HELFER: SCROLL-FORTSCHRITT, MOBILES MENÜ & TOAST
+    // ========================================================================
+    (function initUiHelpers() {
+      const progressBar = document.getElementById('scrollProgress');
+      if (progressBar) {
+        window.addEventListener('scroll', function () {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+          progressBar.style.width = pct + '%';
+        }, { passive: true });
+      }
+
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+
+      function setMobileMenu(open) {
+        if (!mobileMenu) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        if (iconOpen) iconOpen.classList.toggle('hidden', open);
+        if (iconClose) iconClose.classList.toggle('hidden', !open);
+      }
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          setMobileMenu(!isOpen);
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenu(false);
+          });
+        });
+      }
+    })();
+
+    let toastTimer = null;
+    function showToast(title, text) {
+      const toast = document.getElementById('toastNotification');
+      const titleEl = document.getElementById('toastTitle');
+      const textEl = document.getElementById('toastText');
+      if (!toast) return;
+      if (titleEl) titleEl.textContent = title || 'Hinweis';
+      if (textEl) textEl.textContent = text || '';
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.add('hidden');
+      }, 4200);
+    }
+
+    // ========================================================================
+    // 2. KALENDER-EVENTS & .ICS / GOOGLE KALENDER SPEICHERUNG
+    // ========================================================================
+    const SPD_EVENTS = {
+      'infostand-2026': {
+        id: 'infostand-2026',
+        title: 'SPD Infostand vor Edeka Alpen',
+        dateText: 'Samstag, 12. Dezember 2026 · 10:00 – 12:30 Uhr',
+        location: 'Edeka Alpen, 24217 Ostseebad Schönberg',
+        startIso: '20261212T090000Z',
+        endIso: '20261212T113000Z',
+        description: 'Offener Infostand des SPD Ortsvereins Schönberg vor Edeka Alpen. Kommen Sie ins Gespräch mit Vorstand und Fraktion.'
+      },
+      'punsch-2026': {
+        id: 'punsch-2026',
+        title: 'Punsch und Politik – Jahresrückblick in Bildern',
+        dateText: 'Sonntag, 13. Dezember 2026 · 16:00 – 18:30 Uhr',
+        location: '24217 Ostseebad Schönberg (Holstein)',
+        startIso: '20261213T150000Z',
+        endIso: '20261213T173000Z',
+        description: 'Traditioneller Jahresausklang des SPD Ortsvereins Schönberg bei warmem Punsch und Bildern eines bewegten Jahres.'
+      },
+      'gruenkohl-2027': {
+        id: 'gruenkohl-2027',
+        title: 'Traditionelles SPD-Grünkohlessen',
+        dateText: 'Freitag, 22. Januar 2027 · 18:00 – 21:30 Uhr',
+        location: '24217 Ostseebad Schönberg (Holstein)',
+        startIso: '20270122T170000Z',
+        endIso: '20270122T203000Z',
+        description: 'Geselliger Jahresauftakt des SPD Ortsvereins Schönberg mit Gästen aus Gemeinde, Probstei und Kreisverband Plön.'
+      },
+      'ltw-2027': {
+        id: 'ltw-2027',
+        title: 'Landtagswahl Schleswig-Holstein 2027',
+        dateText: 'Sonntag, 18. April 2027 · 08:00 – 18:00 Uhr',
+        location: 'Wahllokale in Schönberg (Wahlkreis 15 Plön-Nord)',
+        startIso: '20270418T060000Z',
+        endIso: '20270418T160000Z',
+        description: 'Wahl zum 21. Schleswig-Holsteinischen Landtag im Wahlkreis 15 (Plön-Nord) mit SPD-Direktkandidatin Inken Kuhn.'
+      }
+    };
+
+    const STORAGE_KEY_SAVED_EVENTS = 'spd_schoenberg_saved_events_v1';
+
+    function getSavedEventsMap() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SAVED_EVENTS);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setSavedEventState(eventId, isSaved) {
+      try {
+        const map = getSavedEventsMap();
+        if (isSaved) {
+          map[eventId] = true;
+        } else {
+          delete map[eventId];
+        }
+        localStorage.setItem(STORAGE_KEY_SAVED_EVENTS, JSON.stringify(map));
+      } catch (e) {}
+      updateSavedEventButtons();
+    }
+
+    function updateSavedEventButtons() {
+      const map = getSavedEventsMap();
+      document.querySelectorAll('.event-save-btn').forEach(function (btn) {
+        const eventId = btn.getAttribute('data-event-id');
+        const label = btn.querySelector('.event-btn-label');
+        const isSaved = Boolean(eventId && map[eventId]);
+        if (label) {
+          if (isSaved) {
+            label.textContent = 'Vorgemerkt ✓';
+          } else {
+            label.textContent = eventId === 'ltw-2027' && btn.classList.contains('spd-secondary-btn')
+              ? 'Wahltermin merken'
+              : 'Termin merken';
+          }
+        }
+      });
+    }
+
+    function downloadEventIcs(eventId) {
+      const ev = SPD_EVENTS[eventId];
+      if (!ev) return;
+
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//SPD Ortsverein Schoenberg//Termine//DE',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:' + ev.id + '@spd-schoenberg.de',
+        'DTSTAMP:20261208T120000Z',
+        'DTSTART:' + ev.startIso,
+        'DTEND:' + ev.endIso,
+        'SUMMARY:' + ev.title,
+        'LOCATION:' + ev.location,
+        'DESCRIPTION:' + ev.description,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = ev.id + '.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      setSavedEventState(eventId, true);
+      showToast('Kalenderdatei geladen', 'Die Datei „' + ev.id + '.ics“ wurde heruntergeladen und im Browser vorgemerkt.');
+    }
+
+    function buildGoogleCalendarUrl(ev) {
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: ev.title,
+        dates: ev.startIso + '/' + ev.endIso,
+        details: ev.description,
+        location: ev.location
+      });
+      return 'https://calendar.google.com/calendar/render?' + params.toString();
+    }
+
+    function toggleSaveEventLocal(eventId) {
+      const ev = SPD_EVENTS[eventId];
+      if (!ev) return;
+      const map = getSavedEventsMap();
+      const nextState = !map[eventId];
+      setSavedEventState(eventId, nextState);
+      showToast(
+        nextState ? 'Termin vorgemerkt' : 'Vormerkung entfernt',
+        nextState ? '„' + ev.title + '“ ist jetzt in deinem Browser gespeichert.' : 'Die Vormerkung für „' + ev.title + '“ wurde aufgehoben.'
+      );
+      openCalendarSaveModal(eventId);
+    }
+
+    function openCalendarSaveModal(eventId) {
+      const ev = SPD_EVENTS[eventId];
+      if (!ev) return;
+      const isSaved = Boolean(getSavedEventsMap()[eventId]);
+      const googleUrl = buildGoogleCalendarUrl(ev);
+
+      const html = [
+        '<div class="space-y-5">',
+          '<div>',
+            '<span class="inline-block px-3 py-1 rounded-lg text-xs font-bold bg-[#E3000F] text-white mb-2">' + ev.dateText + '</span>',
+            '<h3 class="font-display font-extrabold text-2xl text-gray-900">' + ev.title + '</h3>',
+            '<p class="text-xs text-gray-500 mt-1">' + ev.location + '</p>',
+          '</div>',
+          '<p class="text-sm text-gray-700 leading-relaxed">' + ev.description + '</p>',
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">',
+            '<button type="button" onclick="downloadEventIcs(\'' + ev.id + '\')" class="spd-gradient-btn spd-btn-uniform px-4 py-3 rounded-lg text-xs sm:text-sm font-semibold text-white inline-flex items-center justify-center gap-2 cursor-pointer">',
+              '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>',
+              '<span>Kalenderdatei (.ics) laden</span>',
+            '</button>',
+            '<a href="' + googleUrl + '" target="_blank" rel="noopener noreferrer" onclick="setSavedEventState(\'' + ev.id + '\', true)" class="spd-secondary-btn spd-btn-uniform px-4 py-3 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2">',
+              '<span>In Google Kalender speichern</span>',
+              '<svg class="w-4 h-4 text-[#E3000F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>',
+            '</a>',
+          '</div>',
+          '<div class="pt-3 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">',
+            '<button type="button" onclick="toggleSaveEventLocal(\'' + ev.id + '\')" class="spd-secondary-btn spd-btn-uniform px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">',
+              (isSaved ? 'Vormerkung im Browser aufheben' : 'Nur im Browser vormerken'),
+            '</button>',
+            '<button type="button" onclick="closeModal()" class="spd-secondary-btn spd-btn-uniform px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">Schließen</button>',
+          '</div>',
+        '</div>'
+      ].join('');
+
+      showModal('Termin im Kalender speichern', html);
+    }
+
+    // ========================================================================
+    // 3. PERSONENDATEN & REALISTISCHE PORTRÄT-DARSTELLUNG (VORSTAND & FRAKTION)
+    // ========================================================================
+    const TEAM_MEMBERS = [
+      {
+        id: 'rainer-kruse',
+        name: 'Rainer Kruse',
+        vorstandRole: 'Vorsitzender',
+        fraktionRole: '',
+        groups: ['vorstand'],
+        photoFile: 'Rainer_Kruse.jpeg',
+        cropBottomPct: 0,
+        hasFullBio: true,
+        committee: 'Ortsvereinsvorsitzender · Ausschuss für Jugend, Kultur und Soziales',
+        summary: 'Geboren 1961 in Schönberg, verheiratet, zwei Kinder, Bäcker. Seit 2010 in der SPD aktiv und Vorsitzender des Ortsvereins.',
+        aboutMe: 'Mein Name ist Rainer Kruse, ich bin im September 1961 in Schönberg geboren und seit 33 Jahren verheiratet. Ich habe zwei Kinder und bin von Beruf Bäcker. Meine Hobbys sind Reisen und Lesen.',
+        volunteering: 'Seit 25 Jahren bin ich im Vorstand des Fischereivereins Stakendorf Strand, Schönberger Strand und Umgebung e.V. und dort Festausschussvorsitzender. Seit 2010 engagiere ich mich in der SPD Schönberg, war langjähriger Vorsitzender des Umweltbeirats und bin Vorsitzender unseres Ortsvereins.',
+        goals: 'Mir ist wichtig, dass Schönberg seinen Charakter nicht verliert, sich trotzdem zukunftsfähig weiterentwickelt und die Umwelt dabei nicht vergisst. Zudem setze ich mich für bezahlbares Wohnen auch in Holm, Kalifornien und am Schönberger Strand ein.',
+        email: 'r.kruse@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/personen/rainer-kruse/'
+      },
+      {
+        id: 'konstantin-knipp',
+        name: 'Konstantin Knipp',
+        vorstandRole: 'Stellvertretender Vorsitzender',
+        fraktionRole: '',
+        groups: ['vorstand'],
+        photoFile: 'Konstantin_Knipp.jpg',
+        cropBottomPct: 0,
+        hasFullBio: true,
+        committee: 'Stellv. Ortsvereinsvorsitzender · Ausschuss für Schule, Kultur und Sport (Kreis Plön)',
+        summary: '23 Jahre alt, Politikwissenschaftler, stellvertretender Ortsvereinsvorsitzender und engagiert für Jugend- und Bildungspolitik.',
+        aboutMe: 'Moin, ich bin Konstantin Knipp! Ich bin 23 Jahre alt, Politikwissenschaftler und stellvertretender Vorsitzender der SPD Schönberg.',
+        volunteering: 'Auf Kreisebene liegen mir besonders die Bildungspolitik und die Jugendpolitik am Herzen – als Mitglied im Ausschuss für Schule, Kultur und Sport sowie im Verwaltungsrat des Berufsbildungszentrums Plön.',
+        goals: 'Für Schönberg ist mir wichtig, dass die SPD vor Ort sichtbar und ansprechbar ist. Ich engagiere mich im Ortsverein für Kinderfeste, Veranstaltungen und Infostände, weil wir Zukunft nur gemeinsam gestalten können.',
+        email: 'info@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/personen/konstantin-knipp/'
+      },
+      {
+        id: 'wolfgang-mainz',
+        name: 'Wolfgang Mainz',
+        vorstandRole: 'Kassierer',
+        fraktionRole: 'Fraktionssprecher & 1. Stellv. Bürgervorsteher',
+        groups: ['vorstand', 'fraktion'],
+        photoFile: 'WolfgangMainz.jpg',
+        cropBottomPct: 0,
+        hasFullBio: true,
+        committee: 'Vorsitzender Haupt- und Finanzausschuss · Fraktionssprecher · Kassenwart',
+        summary: '56 Jahre alt, Geschäftsführer beim ASB Regionalverband Kiel, Kassierer im Ortsverein und Sprecher der SPD-Fraktion.',
+        aboutMe: 'Mein Name ist Wolfgang Mainz, ich bin 56 Jahre alt, wohne seit 2002 in Schönberg und habe zwei erwachsene Kinder. Heute bin ich Geschäftsführer des Arbeiter-Samariter-Bundes Regionalverband Kiel.',
+        volunteering: 'Ehrenamtlich engagiere ich mich als Erste-Hilfe-Ausbilder, im Katastrophenschutz und Sanitätsdienst sowie im Vorstand des Kinderschutzbundes Kreisverband Plön e.V. und des SPD Ortsvereins Schönberg.',
+        goals: 'Nicht nur reden, sondern anpacken: Bezahlbaren Wohnraum schaffen, Infrastruktur, Kitas und Schulen modernisieren, Angebote für Seniorinnen und Senioren sichern und Bauvorhaben umweltverträglich gestalten.',
+        email: 'w.mainz@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/personen/wolfgang-mainz/'
+      },
+      {
+        id: 'dagmar-henschel',
+        name: 'Dagmar Henschel',
+        vorstandRole: 'Schriftführerin',
+        fraktionRole: 'Stellv. Fraktionsvorsitzende',
+        groups: ['vorstand', 'fraktion'],
+        photoFile: 'dagmarHenschel.jpg',
+        cropBottomPct: 0,
+        hasFullBio: true,
+        committee: 'Ortsentwicklungs- & Planungsausschuss · Bau- & Verkehrsausschuss',
+        summary: 'Jahrgang 1967, Hotelfachfrau und langjährige Bankmitarbeiterin, Schriftführerin im Vorstand und stellv. Fraktionsvorsitzende.',
+        aboutMe: 'Ich heiße Dagmar Henschel, bin Jahrgang 1967, verheiratet und wohne seit Juni 2022 wieder in Schönberg an der Ostseeküste. Zuvor war ich 23 Jahre Mitarbeiterin einer deutsch-italienischen Großbank.',
+        volunteering: 'Ehrenamtlich war ich 33 Jahre in einem Mieterverein tätig, davon mehrere Jahre als Vorstandsmitglied – diese Erfahrung bringe ich heute in die Schönberger Kommunalpolitik ein.',
+        goals: 'Bezahlbaren Wohnraum schaffen, Busverbindungen und barrierefreie Haltestellen ausbauen, die Hein-Schönberg-Bahnstrecke reaktivieren, Tourismus mit Augenmaß entwickeln und ein echtes Bürgerzentrum fördern.',
+        email: 'd.henschel@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/personen/dagmar-henschel/'
+      },
+      {
+        id: 'peter-a-kokocinski',
+        name: 'Peter A. Kokocinski',
+        vorstandRole: 'Beisitzer',
+        fraktionRole: '',
+        groups: ['vorstand'],
+        photoFile: 'Peterderkrasse.jpeg',
+        cropBottomPct: 0,
+        hasFullBio: true,
+        committee: 'Hauptamtlicher Bürgermeister der Gemeinde Schönberg · Beisitzer im Ortsvorstand',
+        summary: 'Diplom-Sozialpädagoge, seit 2017 hauptamtlicher Bürgermeister im Ostseebad Schönberg und Beisitzer im Ortsvorstand.',
+        aboutMe: 'Mein Name ist Peter Adam Kokocinski, Jahrgang 1972, verheiratet, Vater eines Sohnes und seit dem 29. Mai 2017 hauptamtlicher Bürgermeister hier im Ostseebad Schönberg.',
+        volunteering: 'Seit 1988 bin ich Mitglied der SPD. Ehrenamtlich engagiere ich mich seit über 20 Jahren als Vorsitzender der Deutsch-Polnischen Gesellschaft Kiel e.V. sowie im Vorstand der Europäischen Bewegung Schleswig-Holstein.',
+        goals: 'Soziale Gerechtigkeit und Chancengleichheit im Alltag der Menschen erlebbar machen und unser Ostseebad Schönberg gemeinsam mit den Bürgerinnen und Bürgern zukunftsfest gestalten.',
+        email: 'buergermeister@gemeinde.schoenberg.de',
+        phone: '04344 / 306 1620',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/personen/peter-a-kokocinski/'
+      },
+      {
+        id: 'anton-peters',
+        name: 'Anton Xaver Peters',
+        vorstandRole: 'Beisitzer',
+        fraktionRole: '',
+        groups: ['vorstand'],
+        photoFile: 'AntonPeters.jpg',
+        cropBottomPct: 0,
+        hasFullBio: true,
+        committee: 'Beisitzer im Ortsvorstand · Juso-Vertreter',
+        summary: 'Jahrgang 2009, Oberstufenschüler am Heinrich-Heine-Gymnasium, ehrenamtlich beim ASB Schönberg und Beisitzer im Vorstand.',
+        aboutMe: 'Hallo, mein Name ist Anton. Ich bin 2009 in Kiel geboren und besuche die 11. Klasse im Geschichtsprofil am Heinrich-Heine-Gymnasium.',
+        volunteering: 'Ich engagiere mich regelmäßig ehrenamtlich beim ASB Schönberg in der Betreuung älterer Menschen und bringe die Perspektive junger Menschen in den Ortsvorstand ein.',
+        goals: 'Besonders wichtig sind mir Gesundheits-, Verkehrs-, Bildungs- und Umweltpolitik. Der ÖPNV in Schönberg muss zuverlässiger werden, damit eine echte Verkehrswende gelingt.',
+        email: 'info@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/personen/anton-peters/'
+      },
+      {
+        id: 'kerstin-thomsen',
+        name: 'Kerstin Thomsen',
+        vorstandRole: '',
+        fraktionRole: 'Gemeindevertreterin & Ausschussvorsitzende',
+        groups: ['fraktion'],
+        photoFile: 'KerstrinThomsen.jpeg',
+        cropBottomPct: 0,
+        hasFullBio: true,
+        committee: 'Vorsitzende Jugend-, Kultur- & Sozialausschuss · Haupt- & Finanzausschuss',
+        summary: '68 Jahre alt, Bankkauffrau und Betriebswirtin (Tourismus), seit 2013 Gemeindevertreterin und Ausschussvorsitzende.',
+        aboutMe: 'Ich heiße Kerstin Thomsen, bin 68 Jahre alt, gelernte Bankkauffrau und Betriebswirtin mit Fachrichtung Tourismus und mittlerweile Rentnerin.',
+        volunteering: 'Seit 2013 bin ich Mitglied der Gemeindevertretung Schönberg, leite aktuell den Jugend-, Kultur- und Sozialausschuss und arbeite im Haupt- und Finanzausschuss sowie in der Schulverbandsvertretung mit.',
+        goals: 'Chancengleichheit und Bildung, der weitere Ausbau verlässlicher Kinderbetreuung, die Sanierung von Spielplätzen und Sportanlagen sowie bezahlbarer Wohnraum für Jung und Alt.',
+        email: 'k.thomsen@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/personen/kerstin-thomsen/'
+      },
+      {
+        id: 'klaus-stelck',
+        name: 'Klaus Stelck',
+        vorstandRole: '',
+        fraktionRole: 'Gemeindevertreter',
+        groups: ['fraktion'],
+        photoFile: 'klausstelck.jpg',
+        cropBottomPct: 0,
+        hasFullBio: true,
+        committee: 'Wirtschafts- & Tourismusausschuss · Ortsentwicklungs- & Planungsausschuss',
+        summary: '68 Jahre alt, Informatiker und Soziologe, langjähriger Gemeindevertreter und Mitglied im SPD-Kreisvorstand Plön.',
+        aboutMe: 'Ich heiße Klaus Stelck, bin 68 Jahre alt, verwitwet und Vater von vier Kindern. Nach meinem Studium der Informatik und Soziologie war ich als Hochschuldozent und IT-Geschäftsführer tätig.',
+        volunteering: 'Seit 2015 gehöre ich der Schönberger Gemeindevertretung an, arbeite im Amtsausschuss sowie im Kreisvorstand der SPD Kreis Plön mit.',
+        goals: 'Ortsentwicklung Schönbergs zu einer modernen, lebenswerten Gemeinde, Klima- und Naturschutz, Schaffung bezahlbaren Wohnraums und nachhaltige Modernisierung des Tourismus.',
+        email: 'k.stelck@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/personen/klaus-stelck/'
+      },
+      {
+        id: 'sabriye-oergue',
+        name: 'Sabriye Örgü',
+        vorstandRole: '',
+        fraktionRole: 'Gemeindevertreterin',
+        groups: ['fraktion'],
+        photoFile: 'sabrye.jpg',
+        cropBottomPct: 0,
+        hasFullBio: true,
+        committee: 'Bau- & Verkehrsausschuss · Stellv. im Jugend-, Kultur- & Sozialausschuss',
+        summary: '41 Jahre alt, systemische Beraterin und pädagogische Fachkraft, Gemeindevertreterin mit Fokus auf Familien und Begegnung.',
+        aboutMe: 'Mein Name ist Sabriye Örgü, ich bin 41 Jahre alt, verheiratet und habe ein Kind. Ich bin systemische Beraterin und arbeite als pädagogische Fachkraft im psychiatrischen Bereich.',
+        volunteering: 'Seit 11 Jahren lebe ich in Schönberg und engagiere mich seit 9 Jahren ehrenamtlich als Elternvertreterin in Kita und Schulelternbeirat sowie im Tierschutz.',
+        goals: 'Begegnungsstätten für Jung und Alt schaffen, Vereinbarkeit von Familie und Beruf durch starke Betreuungsangebote in Kita und Schule verbessern und Schönberg noch lebendiger gestalten.',
+        email: 'info@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/personen/sabriye-oergue/'
+      },
+      {
+        id: 'julius-fassmann',
+        name: 'Julius Fassmann',
+        vorstandRole: 'Beisitzer',
+        fraktionRole: '',
+        groups: ['vorstand'],
+        photoFile: 'juliusfassmann.jpeg',
+        cropBottomPct: 0,
+        hasFullBio: false,
+        committee: 'Beisitzer im Vorstand des SPD Ortsvereins Schönberg',
+        summary: 'Beisitzer im Vorstand des SPD Ortsvereins Schönberg – aktiv bei Veranstaltungen, Infoständen und in der Vorstandsarbeit.',
+        aboutMe: 'Julius Fassmann ist gewähltes Vorstandsmitglied (Beisitzer) im SPD Ortsverein Schönberg.',
+        volunteering: 'Unterstützt die Vorstandsarbeit, Veranstaltungen und Öffentlichkeitsarbeit des SPD Ortsvereins vor Ort.',
+        goals: 'Stärkung des demokratischen Miteinanders und der politischen Beteiligung in Schönberg.',
+        email: 'info@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/gruppen/vorstand/'
+      },
+      {
+        id: 'hans-juergen-ehmke',
+        name: 'Hans-Jürgen Ehmke',
+        vorstandRole: 'Beisitzer',
+        fraktionRole: '',
+        groups: ['vorstand'],
+        photoFile: 'platzhalter.jpg',
+        cropBottomPct: 0,
+        hasFullBio: false,
+        committee: 'Beisitzer im Vorstand des SPD Ortsvereins Schönberg',
+        summary: 'Beisitzer im Vorstand des SPD Ortsvereins Schönberg – engagiert für Zusammenhalt und kommunale Themen vor Ort.',
+        aboutMe: 'Hans-Jürgen Ehmke ist gewähltes Vorstandsmitglied (Beisitzer) im SPD Ortsverein Schönberg.',
+        volunteering: 'Bringt seine kommunalpolitische Erfahrung in die Vorstandsarbeit des SPD Ortsvereins Schönberg ein.',
+        goals: 'Verlässliche soziale Politik und lebendiges Vereins- und Gemeindeleben in Schönberg.',
+        email: 'info@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/gruppen/vorstand/'
+      },
+      {
+        id: 'maxim-winter',
+        name: 'Maxim Winter',
+        vorstandRole: 'Beisitzer',
+        fraktionRole: '',
+        groups: ['vorstand'],
+        photoFile: 'platzhalter.jpg',
+        cropBottomPct: 0,
+        hasFullBio: false,
+        committee: 'Beisitzer im Vorstand des SPD Ortsvereins Schönberg',
+        summary: 'Beisitzer im Vorstand des SPD Ortsvereins Schönberg – engagiert für junge Perspektiven und moderne Ortsvereinsarbeit.',
+        aboutMe: 'Maxim Winter ist gewähltes Vorstandsmitglied (Beisitzer) im SPD Ortsverein Schönberg.',
+        volunteering: 'Unterstützt die Kampagnen-, Veranstaltungs- und Jugend- sowie Juso-Arbeit im Ortsverein Schönberg.',
+        goals: 'Attraktive Perspektiven für junge Menschen, moderne Mobilität und soziale Gerechtigkeit in der Probstei.',
+        email: 'info@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/personen/maxim-winter/'
+      },
+      {
+        id: 'saskia-ehmke',
+        name: 'Saskia Ehmke',
+        vorstandRole: 'Beisitzerin',
+        fraktionRole: '',
+        groups: ['vorstand'],
+        photoFile: 'platzhalter.jpg',
+        cropBottomPct: 0,
+        hasFullBio: false,
+        committee: 'Beisitzerin im Vorstand des SPD Ortsvereins Schönberg',
+        summary: 'Beisitzerin im Vorstand des SPD Ortsvereins Schönberg – aktiv bei Ortsvereinsaktionen, Festen und im Bürgerdialog.',
+        aboutMe: 'Saskia Ehmke ist gewähltes Vorstandsmitglied (Beisitzerin) im SPD Ortsverein Schönberg.',
+        volunteering: 'Engagiert sich bei Veranstaltungen, Infoständen und in der Gemeinschaftsarbeit des Ortsvereins.',
+        goals: 'Starker gesellschaftlicher Zusammenhalt und bürgernahe Politik in Schönberg.',
+        email: 'info@spd-schoenberg.de',
+        profileUrl: 'https://spd-schoenberg.vorschau.soz.is/gruppen/vorstand/'
+      }
+    ];
+
+    // Realistische, individuell gestaltete Editorial-Porträt-Illustrationen
+    function getPortraitIllustrationSvg(personId) {
+      const portraits = {
+        'rainer-kruse': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg-rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F3F4F6"/><stop offset="100%" stop-color="#E5E7EB"/></linearGradient></defs><rect width="240" height="280" fill="url(#bg-rk)"/><path d="M26 280 C34 206, 70 184, 120 184 C170 184, 206 206, 214 280 Z" fill="#6B7280"/><path d="M84 186 L120 278 L156 186 Z" fill="#1D4ED8"/><path d="M90 185 L120 218 L150 185" fill="none" stroke="#EF4444" stroke-width="4"/><rect x="102" y="152" width="36" height="40" rx="14" fill="#F1C2A5"/><ellipse cx="120" cy="112" rx="44" ry="52" fill="#F6CBB0"/><path d="M76 104 C75 64, 96 48, 124 48 C152 48, 166 66, 164 102 C156 80, 138 72, 114 76 C94 79, 83 88, 76 104 Z" fill="#9CA3AF"/><rect x="86" y="99" width="26" height="14" rx="4" fill="none" stroke="#374151" stroke-width="2.4"/><rect x="128" y="99" width="26" height="14" rx="4" fill="none" stroke="#374151" stroke-width="2.4"/><line x1="112" y1="105" x2="128" y2="105" stroke="#374151" stroke-width="2.4"/><circle cx="99" cy="106" r="2.6" fill="#1F2937"/><circle cx="141" cy="106" r="2.6" fill="#1F2937"/><path d="M104 134 Q120 146 136 134" fill="none" stroke="#9A3412" stroke-width="2.6" stroke-linecap="round"/></svg>',
+        'konstantin-knipp': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg-kk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7E22CE"/><stop offset="100%" stop-color="#A21CAF"/></linearGradient></defs><rect width="240" height="280" fill="url(#bg-kk)"/><path d="M22 280 C30 212, 68 190, 120 190 C172 190, 210 212, 218 280 Z" fill="#111827"/><rect x="103" y="156" width="34" height="40" rx="14" fill="#EBC0A6"/><ellipse cx="120" cy="116" rx="42" ry="50" fill="#F5CBB2"/><path d="M77 108 C75 66, 95 46, 122 46 C150 46, 166 66, 163 108 C156 82, 142 72, 120 72 C98 72, 84 82, 77 108 Z" fill="#926C44"/><path d="M84 128 C88 156, 104 166, 120 166 C136 166, 152 156, 156 128 C148 144, 134 148, 120 148 C106 148, 92 144, 84 128 Z" fill="#785535" opacity="0.65"/><circle cx="101" cy="108" r="2.8" fill="#1F2937"/><circle cx="139" cy="108" r="2.8" fill="#1F2937"/><path d="M107 136 Q120 143 133 136" fill="none" stroke="#7C2D12" stroke-width="2.4" stroke-linecap="round"/></svg>',
+        'wolfgang-mainz': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#F3F4F6"/><path d="M28 280 C38 206, 72 184, 120 184 C168 184, 202 206, 212 280 Z" fill="#374151"/><path d="M88 186 L120 278 L152 186 Z" fill="#3B4F7A"/><rect x="103" y="154" width="34" height="40" rx="14" fill="#EDC0A3"/><ellipse cx="120" cy="112" rx="41" ry="51" fill="#F5C9AD"/><path d="M79 102 C79 86, 84 76, 89 72 L87 104 Z" fill="#9CA3AF"/><path d="M161 102 C161 86, 156 76, 151 72 L153 104 Z" fill="#9CA3AF"/><line x1="87" y1="104" x2="153" y2="104" stroke="#4B5563" stroke-width="2"/><circle cx="101" cy="106" r="2.6" fill="#1F2937"/><circle cx="139" cy="106" r="2.6" fill="#1F2937"/><path d="M103 134 Q120 146 137 134" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/></svg>',
+        'dagmar-henschel': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#F3F4F6"/><path d="M68 92 C60 132, 58 176, 68 202 L172 202 C182 176, 180 132, 172 92 Z" fill="#C99B5E"/><path d="M26 280 C34 206, 70 186, 120 186 C170 186, 206 206, 214 280 Z" fill="#18181B"/><path d="M92 186 L120 264 L148 186 Z" fill="#93C5FD"/><rect x="104" y="152" width="32" height="38" rx="13" fill="#F2C8AF"/><ellipse cx="120" cy="112" rx="41" ry="48" fill="#F8D3BC"/><path d="M78 106 C78 66, 98 50, 120 50 C142 50, 162 66, 162 106 C152 78, 136 68, 120 68 C104 68, 88 78, 78 106 Z" fill="#D4A66A"/><circle cx="102" cy="108" r="2.6" fill="#1F2937"/><circle cx="138" cy="108" r="2.6" fill="#1F2937"/><path d="M105 134 Q120 144 135 134" fill="none" stroke="#BE123C" stroke-width="2.5" stroke-linecap="round"/></svg>',
+        'peter-a-kokocinski': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#F3F4F6"/><path d="M26 280 C34 206, 70 184, 120 184 C170 184, 206 206, 214 280 Z" fill="#1E3A8A"/><path d="M92 185 L120 276 L148 185 Z" fill="#FFFFFF"/><polygon points="115,196 125,196 128,268 112,268" fill="#E3000F"/><rect x="103" y="152" width="34" height="38" rx="14" fill="#EFC2A6"/><ellipse cx="120" cy="112" rx="42" ry="50" fill="#F6CCB2"/><path d="M78 102 C78 64, 98 48, 120 48 C142 48, 162 64, 162 102 C152 76, 136 68, 120 68 C104 68, 88 76, 78 102 Z" fill="#9CA3AF"/><circle cx="102" cy="106" r="2.6" fill="#1F2937"/><circle cx="138" cy="106" r="2.6" fill="#1F2937"/><path d="M103 133 Q120 146 137 133" fill="none" stroke="#9A3412" stroke-width="2.6" stroke-linecap="round"/></svg>',
+        'anton-peters': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg-ap" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#D97706"/></linearGradient></defs><rect width="240" height="280" fill="url(#bg-ap)"/><path d="M24 280 C32 208, 68 186, 120 186 C172 186, 208 208, 216 280 Z" fill="#4D5D3B"/><line x1="120" y1="192" x2="120" y2="280" stroke="#1F2937" stroke-width="3"/><rect x="103" y="152" width="34" height="40" rx="14" fill="#EDC1A6"/><ellipse cx="120" cy="114" rx="41" ry="49" fill="#F6CCB2"/><path d="M77 106 C76 64, 96 46, 122 46 C148 46, 164 64, 162 104 C152 82, 134 74, 112 76 C94 78, 84 88, 77 106 Z" fill="#4B3621"/><circle cx="102" cy="108" r="2.6" fill="#1F2937"/><circle cx="138" cy="108" r="2.6" fill="#1F2937"/><path d="M104 134 Q120 145 136 134" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/></svg>',
+        'kerstin-thomsen': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#F3F4F6"/><path d="M28 280 C36 208, 72 186, 120 186 C168 186, 204 208, 212 280 Z" fill="#1E293B"/><path d="M92 186 L120 274 L148 186 Z" fill="#F472B6"/><rect x="105" y="152" width="30" height="38" rx="13" fill="#F0C6AC"/><ellipse cx="120" cy="112" rx="40" ry="47" fill="#F7D1BA"/><path d="M77 108 C76 66, 96 48, 120 48 C144 48, 164 66, 163 108 L156 84 L84 84 Z" fill="#C4A47C"/><circle cx="102" cy="108" r="11" fill="none" stroke="#374151" stroke-width="2.2"/><circle cx="138" cy="108" r="11" fill="none" stroke="#374151" stroke-width="2.2"/><line x1="113" y1="108" x2="127" y2="108" stroke="#374151" stroke-width="2.2"/><circle cx="102" cy="108" r="2.4" fill="#1F2937"/><circle cx="138" cy="108" r="2.4" fill="#1F2937"/><path d="M105 134 Q120 144 135 134" fill="none" stroke="#BE123C" stroke-width="2.4" stroke-linecap="round"/></svg>',
+        'klaus-stelck': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#F3F4F6"/><path d="M26 280 C34 206, 70 184, 120 184 C170 184, 206 206, 214 280 Z" fill="#1F2937"/><path d="M88 185 L120 276 L152 185 Z" fill="#93C5FD"/><rect x="103" y="152" width="34" height="38" rx="14" fill="#EDC1A6"/><ellipse cx="120" cy="112" rx="43" ry="50" fill="#F5CBB2"/><path d="M76 102 C76 62, 96 46, 120 46 C144 46, 164 62, 164 102 C154 78, 136 70, 114 72 C94 74, 82 84, 76 102 Z" fill="#D1D5DB"/><rect x="86" y="99" width="26" height="14" rx="4" fill="none" stroke="#1E3A8A" stroke-width="2.4"/><rect x="128" y="99" width="26" height="14" rx="4" fill="none" stroke="#1E3A8A" stroke-width="2.4"/><line x1="112" y1="105" x2="128" y2="105" stroke="#1E3A8A" stroke-width="2.4"/><circle cx="99" cy="106" r="2.5" fill="#1F2937"/><circle cx="141" cy="106" r="2.5" fill="#1F2937"/><path d="M105 135 Q120 143 135 135" fill="none" stroke="#9A3412" stroke-width="2.4" stroke-linecap="round"/></svg>',
+        'sabriye-oergue': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#F3F4F6"/><path d="M62 88 C52 134, 52 182, 64 212 L176 212 C188 182, 188 134, 178 88 Z" fill="#B89358"/><path d="M28 280 C36 208, 72 186, 120 186 C168 186, 204 208, 212 280 Z" fill="#1E3A5F"/><path d="M94 186 L120 274 L146 186 Z" fill="#111827"/><rect x="105" y="152" width="30" height="38" rx="13" fill="#E8B89A"/><ellipse cx="120" cy="112" rx="40" ry="48" fill="#F1C3A7"/><path d="M78 104 C78 64, 98 48, 120 48 C142 48, 162 64, 162 104 C150 76, 134 68, 120 68 C106 68, 90 76, 78 104 Z" fill="#C6A163"/><circle cx="102" cy="108" r="2.6" fill="#1F2937"/><circle cx="138" cy="108" r="2.6" fill="#1F2937"/><path d="M104 134 Q120 146 136 134" fill="none" stroke="#BE123C" stroke-width="2.6" stroke-linecap="round"/></svg>',
+        'julius-fassmann': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#F3F4F6"/><path d="M26 280 C34 208, 70 186, 120 186 C170 186, 206 208, 214 280 Z" fill="#1F2937"/><rect x="103" y="152" width="34" height="40" rx="14" fill="#EDC1A6"/><ellipse cx="120" cy="114" rx="41" ry="49" fill="#F6CCB2"/><path d="M78 106 C77 64, 96 46, 120 46 C144 46, 163 64, 162 106 C152 80, 136 72, 120 72 C104 72, 88 80, 78 106 Z" fill="#7C5836"/><circle cx="102" cy="108" r="2.6" fill="#1F2937"/><circle cx="138" cy="108" r="2.6" fill="#1F2937"/><path d="M106 135 Q120 143 134 135" fill="none" stroke="#9A3412" stroke-width="2.4" stroke-linecap="round"/></svg>',
+        'hans-juergen-ehmke': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#F3F4F6"/><path d="M28 280 C36 208, 72 186, 120 186 C168 186, 204 208, 212 280 Z" fill="#374151"/><path d="M92 186 L120 274 L148 186 Z" fill="#E5E7EB"/><rect x="104" y="152" width="32" height="38" rx="14" fill="#EDC1A6"/><ellipse cx="120" cy="112" rx="41" ry="49" fill="#F5CBB2"/><path d="M78 102 C78 64, 98 48, 120 48 C142 48, 162 64, 162 102 C152 76, 136 68, 120 68 C104 68, 88 76, 78 102 Z" fill="#9CA3AF"/><circle cx="102" cy="108" r="2.6" fill="#1F2937"/><circle cx="138" cy="108" r="2.6" fill="#1F2937"/><path d="M105 134 Q120 143 135 134" fill="none" stroke="#9A3412" stroke-width="2.4" stroke-linecap="round"/></svg>',
+        'maxim-winter': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#F3F4F6"/><path d="M28 280 C36 208, 72 186, 120 186 C168 186, 204 208, 212 280 Z" fill="#1E293B"/><path d="M94 186 L120 264 L146 186 Z" fill="#E3000F"/><rect x="104" y="152" width="32" height="38" rx="14" fill="#EDC1A6"/><ellipse cx="120" cy="114" rx="40" ry="48" fill="#F6CCB2"/><path d="M78 104 C78 64, 98 46, 120 46 C142 46, 162 64, 162 104 C150 78, 134 70, 120 70 C106 70, 90 78, 78 104 Z" fill="#5C4033"/><circle cx="102" cy="108" r="2.6" fill="#1F2937"/><circle cx="138" cy="108" r="2.6" fill="#1F2937"/><path d="M105 134 Q120 144 135 134" fill="none" stroke="#9A3412" stroke-width="2.4" stroke-linecap="round"/></svg>',
+        'saskia-ehmke': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#F3F4F6"/><path d="M68 92 C60 134, 60 180, 70 208 L170 208 C180 180, 180 134, 172 92 Z" fill="#785535"/><path d="M28 280 C36 208, 72 186, 120 186 C168 186, 204 208, 212 280 Z" fill="#374151"/><path d="M94 186 L120 268 L146 186 Z" fill="#FCA5A5"/><rect x="105" y="152" width="30" height="38" rx="13" fill="#F2C8AF"/><ellipse cx="120" cy="112" rx="40" ry="47" fill="#F8D3BC"/><path d="M78 104 C78 64, 98 48, 120 48 C142 48, 162 64, 162 104 C150 76, 134 68, 120 68 C106 68, 90 76, 78 104 Z" fill="#8C6239"/><circle cx="102" cy="108" r="2.6" fill="#1F2937"/><circle cx="138" cy="108" r="2.6" fill="#1F2937"/><path d="M105 134 Q120 144 135 134" fill="none" stroke="#BE123C" stroke-width="2.4" stroke-linecap="round"/></svg>',
+        'inken-kuhn': '<svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg-ik" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E3000F"/><stop offset="100%" stop-color="#991B1B"/></linearGradient></defs><rect width="240" height="280" fill="url(#bg-ik)"/><path d="M68 92 C60 134, 60 182, 70 212 L170 212 C180 182, 180 134, 172 92 Z" fill="#B4834E"/><path d="M26 280 C34 208, 70 186, 120 186 C170 186, 206 208, 214 280 Z" fill="#1E3A5F"/><rect x="105" y="152" width="30" height="38" rx="13" fill="#F2C8AF"/><ellipse cx="120" cy="112" rx="40" ry="47" fill="#F8D3BC"/><path d="M78 104 C78 64, 98 48, 120 48 C142 48, 162 64, 162 104 C150 76, 134 68, 120 68 C106 68, 90 76, 78 104 Z" fill="#C6955E"/><circle cx="102" cy="108" r="2.6" fill="#1F2937"/><circle cx="138" cy="108" r="2.6" fill="#1F2937"/><path d="M104 134 Q120 146 136 134" fill="none" stroke="#BE123C" stroke-width="2.6" stroke-linecap="round"/></svg>'
+      };
+      return portraits[personId] || portraits['rainer-kruse'];
+    }
+
+    // Inken Kuhn Porträt-Illustration direkt im Container setzen
+    (function initInkenPortraitSvg() {
+      const host = document.getElementById('inkenPortraitSvgHost');
+      if (host) {
+        host.innerHTML = getPortraitIllustrationSvg('inken-kuhn');
+      }
+    })();
+
+    function handleMemberPhotoFallback(img) {
+      if (img) img.remove();
+    }
+
+    function buildCroppedPortraitMarkup(member, isModal) {
+      const svgBase = '<div class="absolute inset-0 w-full h-full">' + getPortraitIllustrationSvg(member.id) + '</div>';
+      if (!member.photoFile) {
+        return svgBase;
+      }
+
+      const cropPct = member.cropBottomPct || 20;
+      const scaleRatio = 100 / (100 - cropPct);
+      const heightPct = (scaleRatio * 100).toFixed(2);
+      const gradientOverlay = isModal
+        ? ''
+        : '<div aria-hidden="true" style="background: linear-gradient(to top, rgba(17,24,39,0.68) 0%, rgba(17,24,39,0.08) 32%, transparent 60%);" class="absolute inset-0 z-[2] pointer-events-none"></div>';
+
+      return [
+        svgBase,
+        '<img src="' + member.photoFile + '" alt="Porträt ' + member.name + '" loading="lazy" onerror="handleMemberPhotoFallback(this)" ',
+        'style="position:absolute; top:0; left:0; width:100%; height:' + heightPct + '%; max-width:none; object-fit:cover; object-position:top center;" ',
+        'class="z-[1] select-none pointer-events-none" />',
+        gradientOverlay
+      ].join('');
+    }
+
+    // ========================================================================
+    // 4. PERSONEN-SLIDER (ENDLOS-BEWEGUNG & MANUELL STEUERBAR)
+    // ========================================================================
+    (function initSpdTeamCarousel() {
+      const viewport = document.getElementById('spdCarouselViewport');
+      const track = document.getElementById('spdCarouselTrack');
+      const filterButtons = document.querySelectorAll('.spd-team-filter');
+      const prevBtn = document.getElementById('spdCarouselPrev');
+      const nextBtn = document.getElementById('spdCarouselNext');
+
+      if (!viewport || !track) return;
+
+      let activeRole = 'alle';
+      let currentMembers = TEAM_MEMBERS.slice();
+      let isHovering = false;
+      let isDragging = false;
+      let hasDragged = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragOriginOffset = 0;
+      let lastClientX = 0;
+      let lastMoveTime = 0;
+      let inertiaVelocity = 0;
+      let stepOffsetRemaining = 0;
+      let offsetPx = 0;
+      let lastFrameTime = 0;
+      const autoSpeedPxPerSec = 42;
+
+      function createCardHtml(m) {
+        const isVorstand = m.groups.indexOf('vorstand') !== -1;
+        const isFraktion = m.groups.indexOf('fraktion') !== -1;
+        const isBoth = isVorstand && isFraktion;
+
+        // Gleich großer oberer Farbbalken (h-2) für alle Personen:
+        // Ortsvorstand = Grau, Fraktion = SPD-Rot (#E3000F), Doppelrolle = 50% Grau / 50% SPD-Rot
+        let topBarHtml = '<div class="h-2 w-full bg-gray-600 shrink-0"></div>';
+        let cardBorderClass = 'border-gray-300 hover:border-gray-500';
+        let portraitOverlayBadge = '<span class="px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider bg-gray-800/90 text-white backdrop-blur-md">Ortsvorstand</span>';
+
+        if (isBoth) {
+          topBarHtml = '<div class="h-2 w-full flex shrink-0"><span class="w-1/2 h-full bg-gray-600"></span><span class="w-1/2 h-full bg-[#E3000F]"></span></div>';
+          cardBorderClass = 'border-gray-300 hover:border-[#E3000F]';
+          portraitOverlayBadge = '<span class="px-2 py-1 rounded-lg text-[10px] font-bold tracking-wider bg-gray-800/90 text-white backdrop-blur-md">Vorstand</span><span class="px-2 py-1 rounded-lg text-[10px] font-bold tracking-wider bg-[#E3000F] text-white">Fraktion</span>';
+        } else if (isFraktion) {
+          topBarHtml = '<div class="h-2 w-full bg-[#E3000F] shrink-0"></div>';
+          cardBorderClass = 'border-red-200 hover:border-[#E3000F]';
+          portraitOverlayBadge = '<span class="px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider bg-[#E3000F] text-white">Fraktion</span>';
+        }
+
+        const rolePills = [
+          (m.vorstandRole ? '<span class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-gray-100 text-gray-800 border border-gray-300">' + m.vorstandRole + '</span>' : ''),
+          (m.fraktionRole ? '<span class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-red-50 text-[#E3000F] border border-red-200">' + m.fraktionRole + '</span>' : '')
+        ].join('');
+
+        return [
+          '<article data-member-id="' + m.id + '" class="spd-carousel-card group relative w-[285px] sm:w-[315px] h-full shrink-0 rounded-2xl border ' + cardBorderClass + ' overflow-hidden flex flex-col justify-between cursor-pointer">',
+            '<div>',
+              topBarHtml,
+              '<div class="relative h-60 sm:h-64 w-full overflow-hidden bg-gray-100 border-b border-gray-200">',
+                buildCroppedPortraitMarkup(m, false),
+                '<div class="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center gap-1.5">',
+                  portraitOverlayBadge,
+                '</div>',
+              '</div>',
+              '<div class="p-5 sm:p-6">',
+                '<h3 class="font-display font-extrabold text-lg sm:text-xl text-gray-900 leading-tight group-hover:text-[#E3000F] transition-colors">' + m.name + '</h3>',
+                '<div class="flex flex-wrap gap-1.5 mt-2">' + rolePills + '</div>',
+                '<p class="text-xs sm:text-sm text-gray-600 leading-relaxed mt-3 line-clamp-3">' + m.summary + '</p>',
+              '</div>',
+            '</div>',
+            '<div class="px-5 sm:px-6 pb-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2 text-xs">',
+              '<span class="font-semibold text-[#E3000F] group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">',
+                '<span>Profil &amp; Ziele ansehen</span>',
+                '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>',
+              '</span>',
+            '</div>',
+          '</article>'
+        ].join('');
+      }
+
+      function getSingleSetWidth() {
+        const firstSet = track.querySelector('.spd-carousel-set');
+        return firstSet ? firstSet.offsetWidth : 0;
+      }
+
+      function applyTransform() {
+        const setWidth = getSingleSetWidth();
+        if (setWidth > 0) {
+          offsetPx = ((offsetPx % setWidth) + setWidth) % setWidth;
+        }
+        track.style.transform = 'translate3d(' + (-offsetPx) + 'px, 0, 0)';
+      }
+
+      function renderCarousel(role) {
+        activeRole = role || 'alle';
+        currentMembers = activeRole === 'alle'
+          ? TEAM_MEMBERS.slice()
+          : TEAM_MEMBERS.filter(function (m) { return m.groups.indexOf(activeRole) !== -1; });
+
+        const cardsHtml = currentMembers.map(createCardHtml).join('');
+        // 3 identische Sets nebeneinander für nahtlosen Endloslauf in beide Richtungen
+        track.innerHTML = [
+          '<div class="spd-carousel-set">' + cardsHtml + '</div>',
+          '<div class="spd-carousel-set" aria-hidden="true">' + cardsHtml + '</div>',
+          '<div class="spd-carousel-set" aria-hidden="true">' + cardsHtml + '</div>'
+        ].join('');
+
+        offsetPx = 0;
+        inertiaVelocity = 0;
+        stepOffsetRemaining = 0;
+        applyTransform();
+      }
+
+      function stepCarousel(direction) {
+        const firstCard = track.querySelector('.spd-carousel-card');
+        const stepSize = firstCard ? (firstCard.offsetWidth + 24) : 339;
+        inertiaVelocity = 0;
+        stepOffsetRemaining += direction * stepSize;
+      }
+      //Rainer Winkler war hier
+      // Filter-Buttons
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const selectedRole = btn.getAttribute('data-role') || 'alle';
+          filterButtons.forEach(function (other) {
+            const isSelected = other === btn;
+            other.classList.toggle('bg-[#E3000F]', isSelected);
+            other.classList.toggle('text-white', isSelected);
+            other.classList.toggle('text-gray-700', !isSelected);
+            other.classList.toggle('hover:bg-gray-100', !isSelected);
+          });
+          renderCarousel(selectedRole);
+        });
+      });
+
+      // Pfeil-Buttons
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          stepCarousel(-1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          stepCarousel(1);
+        });
+      }
+
+      // Bei Maus-Hover sanft pausieren, damit Karten bequem lesbar und klickbar sind
+      viewport.addEventListener('mouseenter', function () {
+        isHovering = true;
+      });
+      viewport.addEventListener('mouseleave', function () {
+        isHovering = false;
+      });
+
+      // Maus-Drag & Touch-Wischgesten
+      viewport.addEventListener('pointerdown', function (e) {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        isDragging = true;
+        hasDragged = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragOriginOffset = offsetPx;
+        lastClientX = e.clientX;
+        lastMoveTime = performance.now();
+        inertiaVelocity = 0;
+        stepOffsetRemaining = 0;
+        viewport.classList.add('is-grabbing');
+      });
+
+      window.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy)) {
+          hasDragged = true;
+        }
+        if (hasDragged) {
+          offsetPx = dragOriginOffset - dx;
+          applyTransform();
+          const now = performance.now();
+          const dt = Math.max(8, now - lastMoveTime);
+          inertiaVelocity = ((lastClientX - e.clientX) / dt) * 1000;
+          lastClientX = e.clientX;
+          lastMoveTime = now;
+        }
+      }, { passive: true });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove('is-grabbing');
+        setTimeout(function () {
+          hasDragged = false;
+        }, 60);
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      // Horizontales Trackpad / Mausrad-Scrollen
+      viewport.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+          e.preventDefault();
+          inertiaVelocity = 0;
+          stepOffsetRemaining = 0;
+          offsetPx += e.deltaX;
+          applyTransform();
+        }
+      }, { passive: false });
+
+      // Klick auf Personenkarte öffnet Steckbrief-Modal
+      track.addEventListener('click', function (e) {
+        if (hasDragged) return;
+        const card = e.target.closest('[data-member-id]');
+        if (card) {
+          const memberId = card.getAttribute('data-member-id');
+          if (memberId) openMemberModal(memberId);
+        }
+      });
+
+      window.addEventListener('resize', applyTransform, { passive: true });
+
+      function animateCarousel(now) {
+        if (!lastFrameTime) lastFrameTime = now;
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        if (!isDragging) {
+          if (Math.abs(stepOffsetRemaining) > 0.5) {
+            const stepDelta = stepOffsetRemaining * Math.min(1, dt * 10);
+            offsetPx += stepDelta;
+            stepOffsetRemaining -= stepDelta;
+            applyTransform();
+          } else if (Math.abs(inertiaVelocity) > 8) {
+            offsetPx += inertiaVelocity * dt;
+            inertiaVelocity *= Math.pow(0.05, dt);
+            applyTransform();
+          } else if (!isHovering) {
+            offsetPx += autoSpeedPxPerSec * dt;
+            applyTransform();
+          }
+        }
+
+        requestAnimationFrame(animateCarousel);
+      }
+
+      renderCarousel('alle');
+      requestAnimationFrame(animateCarousel);
+    })();
+
+    // ========================================================================
+    // 5. AKTUELLE MELDUNGEN: LESEMODUS-MODAL & KOPIERFUNKTION
+    // ========================================================================
+    const ARTICLES = {
+      'haushalt-2027': {
+        id: 'haushalt-2027',
+        badge: 'Aktuelle Meldung · 08. Dezember 2026',
+        title: 'Haushalt für 2027 beschlossen',
+        paragraphs: [
+          'Die Finanzlage des Kreises ist ernst. Für 2027 rechnet der Haushalt mit einem Defizit von rund 27 Millionen Euro. Auch in dieser Lage setzen wir klare Schwerpunkte für Kinder und Familien.',
+          'Die Perspektivklassen in Preetz und Schönberg werden drei weitere Jahre mit je 30.000 Euro pro Jahr gefördert und die sechs Familienzentren bekommen künftig 8.000 statt 2.000 Euro Projektmittel im Jahr.',
+          'Zur Wahrheit gehört auch eine Entscheidung, die uns nicht leichtgefallen ist: Bisher zahlen Eltern nichts für das Deutschlandticket ihrer Kinder zur Schule. Ab dem Schuljahr 2027/28 gibt es einen Eigenanteil von einem Drittel des Deutschlandtickets im Monat. Grund ist die Haushaltslage, denn das Land erwartet vom Kreis weitere Einsparungen. Damit die Belastung fair bleibt, haben wir uns für zwei Dinge eingesetzt: Geschwisterkinder zahlen nur die Hälfte. Und für Familien mit wenig Geld soll eine Sozialstaffel kommen. Das Ticket gilt dabei nicht nur auf dem Schulweg, sondern bundesweit in Bus und Bahn, auch in der Freizeit.',
+          'Gute Nachrichten gibt es für das Ehrenamt: Aus dem Überschuss der Förde Sparkasse gehen über 172.000 Euro an mehr als 60 Vereine und Initiativen im ganzen Kreis. Dazu gehören Jugendfeuerwehren, Sportvereine, Tierschutz, Museen und Projekte wie „Gemeinsam gegen Einsamkeit“ der AWO Schönkirchen. Diesen Vorschlag haben alle sechs demokratische Fraktionen gemeinsam eingebracht.'
+        ]
+      }
+    };
+
+    function openArticleModal(articleId) {
+      const article = ARTICLES[articleId];
+      if (!article) return;
+
+      const bodyHtml = [
+        '<div class="space-y-4">',
+          '<span class="inline-block px-3 py-1 rounded-lg text-xs font-bold bg-red-50 text-[#E3000F] border border-red-200">' + article.badge + '</span>',
+          '<h3 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-900 leading-tight">' + article.title + '</h3>',
+          '<div class="space-y-3.5 text-sm sm:text-base text-gray-700 leading-relaxed pt-1">',
+            article.paragraphs.map(function (p) { return '<p>' + p + '</p>'; }).join(''),
+          '</div>',
+          '<div class="pt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">',
+            '<button type="button" onclick="copyArticleSummary(\'' + article.id + '\')" class="spd-secondary-btn spd-btn-uniform px-4 py-2.5 rounded-lg text-xs font-semibold cursor-pointer">Meldung kopieren</button>',
+            '<button type="button" onclick="closeModal()" class="spd-gradient-btn spd-btn-uniform px-5 py-2.5 rounded-lg text-xs font-semibold text-white cursor-pointer">Schließen</button>',
+          '</div>',
+        '</div>'
+      ].join('');
+
+      showModal('Meldung · SPD Schönberg', bodyHtml);
+    }
+
+    function copyArticleSummary(articleId) {
+      try {
+        const article = ARTICLES[articleId];
+        if (!article) return;
+        const fullText = article.title + '\n\n' + article.paragraphs.join('\n\n');
+        const temp = document.createElement('textarea');
+        temp.value = fullText;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Meldung kopiert', 'Der Artikel „' + article.title + '“ befindet sich jetzt in deiner Zwischenablage.');
+      } catch (e) {
+        showToast('Hinweis', 'Text konnte nicht automatisch kopiert werden.');
+      }
+    }
+
+    // ========================================================================
+    // 6. PERSONEN-STECKBRIEF MODAL
+    // ========================================================================
+    function openMemberModal(memberId) {
+      const m = TEAM_MEMBERS.find(function (item) { return item.id === memberId; });
+      if (!m) return;
+
+      const roleBadges = [
+        '<div class="flex flex-wrap gap-2 mt-1.5">',
+          (m.vorstandRole ? '<span class="px-3 py-1 rounded-lg text-xs font-bold bg-gray-100 text-gray-800 border border-gray-300">Ortsvorstand: ' + m.vorstandRole + '</span>' : ''),
+          (m.fraktionRole ? '<span class="px-3 py-1 rounded-lg text-xs font-bold bg-red-50 text-[#E3000F] border border-red-200">Fraktion: ' + m.fraktionRole + '</span>' : ''),
+        '</div>'
+      ].join('');
+
+      const statusNotice = !m.hasFullBio
+        ? '<div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-700 leading-relaxed"><strong>Hinweis zum Profilstatus:</strong> Auf der aktuellen Website des Ortsvereins ist für ' + m.name + ' noch kein ausführlicher persönlicher Steckbrieftext hinterlegt. Die hier gezeigten Angaben entsprechen dem offiziellen Vorstandsverzeichnis.</div>'
+        : '';
+
+      const contactItems = [];
+      if (m.email) {
+        contactItems.push('<div><span class="text-gray-500">E-Mail:</span> <a href="mailto:' + m.email + '" class="text-[#E3000F] font-semibold hover:underline">' + m.email + '</a></div>');
+      }
+      if (m.phone) {
+        contactItems.push('<div><span class="text-gray-500">Telefon:</span> <span class="text-gray-900 font-medium">' + m.phone + '</span></div>');
+      }
+      if (!m.email && !m.phone) {
+        contactItems.push('<div><span class="text-gray-500">Kontakt:</span> <a href="mailto:info@spd-schoenberg.de" class="text-[#E3000F] font-semibold hover:underline">info@spd-schoenberg.de</a></div>');
+      }
+
+      const portraitMarkup = buildCroppedPortraitMarkup(m, true);
+
+      const html = [
+        '<div class="space-y-4">',
+          '<div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-4 border-b border-gray-200">',
+            '<div class="relative w-24 h-28 rounded-xl overflow-hidden border border-gray-200 bg-gray-100 shrink-0">',
+              portraitMarkup,
+            '</div>',
+            '<div>',
+              '<h3 class="font-display font-extrabold text-2xl text-gray-900">' + m.name + '</h3>',
+              roleBadges,
+              '<p class="text-xs text-gray-500 mt-2">' + m.committee + '</p>',
+            '</div>',
+          '</div>',
+          statusNotice,
+          '<div class="space-y-3 text-sm leading-relaxed">',
+            '<div><h4 class="text-xs font-bold tracking-wider text-gray-500 mb-1">Zur Person</h4><p class="text-gray-700">' + m.aboutMe + '</p></div>',
+            '<div><h4 class="text-xs font-bold tracking-wider text-gray-500 mb-1">Ehrenamt &amp; Engagement</h4><p class="text-gray-700">' + m.volunteering + '</p></div>',
+            '<div><h4 class="text-xs font-bold tracking-wider text-gray-500 mb-1">Politische Schwerpunkte</h4><p class="text-gray-700">' + m.goals + '</p></div>',
+          '</div>',
+          '<div class="p-4 rounded-xl bg-gray-50 border border-gray-200 text-xs space-y-1">',
+            contactItems.join(''),
+          '</div>',
+          '<div class="pt-2 flex flex-wrap items-center justify-between gap-3">',
+            '<a href="' + m.profileUrl + '" target="_blank" rel="noopener noreferrer" class="spd-secondary-btn spd-btn-uniform px-4 py-2.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">',
+              '<span>Offizielles Profil öffnen</span>',
+              '<svg class="w-3.5 h-3.5 text-[#E3000F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>',
+            '</a>',
+            '<button type="button" onclick="closeModal()" class="spd-gradient-btn spd-btn-uniform px-5 py-2.5 rounded-lg text-xs font-semibold text-white cursor-pointer">Schließen</button>',
+          '</div>',
+        '</div>'
+      ].join('');
+
+      showModal('SPD Schönberg · Steckbrief', html);
+    }
+
+    // ========================================================================
+    // 7. KONTAKT- & IMPRESSUM / DATENSCHUTZ MODALS
+    // ========================================================================
+    function openJoinModal() {
+      const html = [
+        '<div class="space-y-4">',
+          '<h3 class="font-display font-extrabold text-2xl text-gray-900">Kontakt zum SPD Ortsverein Schönberg</h3>',
+          '<p class="text-sm text-gray-600 leading-relaxed">Du erreichst den SPD Ortsverein Schönberg direkt per E-Mail oder über unser Dialogformular auf dieser Seite.</p>',
+          '<div class="p-4 rounded-xl bg-gray-50 border border-gray-200 text-sm space-y-2">',
+            '<div><strong class="text-gray-900">Allgemeine Anfragen:</strong> <a href="mailto:info@spd-schoenberg.de" class="text-[#E3000F] font-semibold hover:underline">info@spd-schoenberg.de</a></div>',
+            '<div><strong class="text-gray-900">Vorsitzender:</strong> Rainer Kruse (<a href="mailto:r.kruse@spd-schoenberg.de" class="text-[#E3000F] font-semibold hover:underline">r.kruse@spd-schoenberg.de</a>)</div>',
+            '<div><strong class="text-gray-900">Fraktionssprecher:</strong> Wolfgang Mainz (<a href="mailto:w.mainz@spd-schoenberg.de" class="text-[#E3000F] font-semibold hover:underline">w.mainz@spd-schoenberg.de</a>)</div>',
+          '</div>',
+          '<div class="pt-2 flex flex-wrap justify-end gap-3">',
+            '<a href="#dialog" onclick="closeModal()" class="spd-gradient-btn spd-btn-uniform px-5 py-2.5 rounded-lg text-xs font-semibold text-white">Zum Dialogformular</a>',
+            '<button type="button" onclick="closeModal()" class="spd-secondary-btn spd-btn-uniform px-4 py-2.5 rounded-lg text-xs font-semibold cursor-pointer">Schließen</button>',
+          '</div>',
+        '</div>'
+      ].join('');
+      showModal('Kontakt', html);
+    }
+
+    function openLegalModal(type) {
+      if (type === 'datenschutz') {
+        const html = [
+          '<div class="space-y-3 text-sm leading-relaxed">',
+            '<h3 class="font-display font-extrabold text-2xl text-gray-900">Datenschutzerklärung</h3>',
+            '<p class="text-gray-600">Der SPD Ortsverein Schönberg (Holstein) nimmt den Schutz Ihrer persönlichen Daten sehr ernst. Ihre Angaben aus dem Bürgerdialog-Formular werden ausschließlich zur Bearbeitung Ihres Anliegens verwendet und nicht an Dritte weitergegeben.</p>',
+            '<p class="text-gray-600">Vorgemerkte Termine werden ausschließlich lokal in Ihrem Browser (localStorage) gespeichert und verlassen Ihr Endgerät nicht.</p>',
+            '<div class="pt-3 flex justify-end">',
+              '<button type="button" onclick="closeModal()" class="spd-gradient-btn spd-btn-uniform px-5 py-2.5 rounded-lg text-xs font-semibold text-white cursor-pointer">Verstanden</button>',
+            '</div>',
+          '</div>'
+        ].join('');
+        showModal('Datenschutz · SPD Schönberg', html);
+        return;
+      }
+
+      const html = [
+        '<div class="space-y-3 text-sm leading-relaxed">',
+          '<h3 class="font-display font-extrabold text-2xl text-gray-900">Impressum</h3>',
+          '<p class="text-gray-700"><strong>Angaben gemäß § 5 DDG:</strong><br />SPD Ortsverein Schönberg (Holstein)<br />Vertreten durch den Vorsitzenden: Rainer Kruse<br />24217 Ostseebad Schönberg</p>',
+          '<p class="text-gray-700"><strong>Kontakt:</strong><br />E-Mail: <a href="mailto:info@spd-schoenberg.de" class="text-[#E3000F] font-semibold hover:underline">info@spd-schoenberg.de</a></p>',
+          '<p class="text-gray-600 text-xs">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Rainer Kruse, Vorsitzender des SPD Ortsvereins Schönberg.</p>',
+          '<div class="pt-3 flex justify-end">',
+            '<button type="button" onclick="closeModal()" class="spd-gradient-btn spd-btn-uniform px-5 py-2.5 rounded-lg text-xs font-semibold text-white cursor-pointer">Schließen</button>',
+          '</div>',
+        '</div>'
+      ].join('');
+      showModal('Impressum · SPD Schönberg', html);
+    }
+
+    // ========================================================================
+    // 8. UNIVERSELLES MODAL-SYSTEM
+    // ========================================================================
+    function showModal(badgeText, htmlContent) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const badge = document.getElementById('modalBadge');
+      const body = document.getElementById('modalBody');
+      if (!backdrop || !body) return;
+
+      if (badge) badge.textContent = badgeText || 'SPD Schönberg';
+      body.innerHTML = htmlContent || '';
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    try {
+      const backdrop = document.getElementById('modalBackdrop');
+      if (backdrop) {
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    } catch (e) {}
+
+    // ========================================================================
+    // 9. LIVE-COUNTDOWN BIS ZUR LANDTAGSWAHL SH AM 18. APRIL 2027
+    // ========================================================================
+    (function initLtwCountdown() {
+      const daysEl = document.getElementById('ltwDays');
+      const hoursEl = document.getElementById('ltwHours');
+      const minutesEl = document.getElementById('ltwMinutes');
+      const secondsEl = document.getElementById('ltwSeconds');
+      if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+      const targetTimestamp = new Date('2027-04-18T08:00:00+02:00').getTime();
+
+      function pad2(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetTimestamp - now);
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysEl.textContent = String(days);
+        hoursEl.textContent = pad2(hours);
+        minutesEl.textContent = pad2(minutes);
+        secondsEl.textContent = pad2(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+
+    // ========================================================================
+    // 10. BÜRGERDIALOG-FORMULAR
+    // ========================================================================
+    try {
+      const citizenForm = document.getElementById('citizenForm');
+      const citizenSuccess = document.getElementById('citizenSuccess');
+
+      if (citizenForm) {
+        citizenForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('citizenName');
+          const senderName = nameInput && nameInput.value ? nameInput.value.trim() : 'Bürgerin/Bürger';
+
+          if (citizenSuccess) {
+            citizenSuccess.classList.remove('hidden');
+          }
+          showToast('Nachricht gesendet', 'Vielen Dank, ' + senderName + '! Wir melden uns zeitnah zurück.');
+          citizenForm.reset();
+        });
+      }
+    } catch (e) {}
+
+    // Initialer Abgleich der gespeicherten Termine
+    updateSavedEventButtons();
+  </script>
+
+  <script>
+    // ========================================================================
+    // HERO: TIPP-EFFEKT (tippen -> kurz stehen lassen -> löschen -> nächster Satz)
+    // Hier die Sätze eintragen/ändern:
+    // ========================================================================
+    (function initHeroTypewriter() {
+      const TYPEWRITER_PHRASES = [
+        'Sozialdemokratisch vor Ort.',
+        'Stark gegen rechts.',
+        'Gerechtigkeit statt Ausgrenzung.',
+        'Für ein offenes und solidarisches Miteinander.',
+        'Klimaschutz sozial gerecht gestalten.',
+        'Fortschritt mit sozialem Kompass.',
+        'Gemeinsam vor Ort gestalten.'
+      ];
+
+      const textEl = document.getElementById('typewriterText');
+      const cursorEl = document.getElementById('typewriterCursor');
+      if (!textEl || !TYPEWRITER_PHRASES.length) return;
+
+      // Wer Animationen reduziert hat, bekommt einen festen Satz ohne Bewegung
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        textEl.textContent = TYPEWRITER_PHRASES[0];
+        return;
+      }
+
+      const TYPE_MIN_MS = 45;      // schnellster Anschlag
+      const TYPE_MAX_MS = 110;     // langsamster Anschlag (wirkt wie echtes Tippen)
+      const DELETE_MS = 28;        // Löschtempo
+      const HOLD_MS = 2200;        // Satz bleibt so lange stehen
+      const PAUSE_BEFORE_NEXT_MS = 450;
+
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+
+      function setTyping(isTyping) {
+        if (cursorEl) cursorEl.classList.toggle('is-typing', isTyping);
+      }
+
+      function tick() {
+        const phrase = TYPEWRITER_PHRASES[phraseIndex];
+        let delay;
+
+        if (!deleting) {
+          charIndex++;
+          textEl.textContent = phrase.slice(0, charIndex);
+          setTyping(true);
+          if (charIndex >= phrase.length) {
+            deleting = true;
+            setTyping(false);
+            delay = HOLD_MS;
+          } else {
+            delay = TYPE_MIN_MS + Math.random() * (TYPE_MAX_MS - TYPE_MIN_MS);
+            // nach Satzzeichen/Leerzeichen minimal zögern
+            if (/[.,\s]/.test(phrase.charAt(charIndex - 1))) delay += 40;
+          }
+        } else {
+          charIndex--;
+          textEl.textContent = phrase.slice(0, charIndex);
+          setTyping(true);
+          if (charIndex <= 0) {
+            deleting = false;
+            phraseIndex = (phraseIndex + 1) % TYPEWRITER_PHRASES.length;
+            setTyping(false);
+            delay = PAUSE_BEFORE_NEXT_MS;
+          } else {
+            delay = DELETE_MS;
+          }
+        }
+        setTimeout(tick, delay);
+      }
+
+      setTimeout(tick, 600);
+    })();
+  </script>
+</body>
+</html>
